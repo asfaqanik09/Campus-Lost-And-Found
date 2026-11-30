@@ -1,0 +1,977 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost &amp; Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* PROFILE PHOTO IN NAVBAR */
+        .profile-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: inherit;
+            text-decoration: none;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .profile-nav-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #dbeafe;
+            color: #2563eb;
+            border: 2px solid #e2e8f0;
+            font-size: 15px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .profile-nav-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-nav-link:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 480px) {
+            .profile-nav-avatar {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* HOW IT WORKS */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .step-card {
+            position: relative;
+            min-height: 230px;
+            padding: 25px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .step-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .step-card h3 {
+            color: #17233c;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .step-action-link {
+            display: inline-block;
+            position: relative;
+            z-index: 5;
+            margin-top: 15px;
+            padding: 10px 17px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: #fff !important;
+            text-decoration: none !important;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .step-action-link:hover {
+            background: #1d4ed8;
+        }
+
+        /* RECENT ITEMS */
+        .recent-feeds {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .recent-feed {
+            min-width: 0;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .recent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .recent-header h2 {
+            font-size: 21px;
+            color: #17233c;
+            margin: 5px 0 0;
+        }
+
+        .section-small-title {
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            white-space: nowrap;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .feed-items {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .feed-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .feed-image {
+            height: 145px;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .feed-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .feed-details {
+            padding: 13px;
+        }
+
+        .feed-details h3 {
+            font-size: 14px;
+            color: #17233c;
+            margin: 0 0 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .feed-details p {
+            color: #64748b;
+            font-size: 11px;
+            margin: 6px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .feed-category {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 5px 8px;
+            border-radius: 5px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .feed-empty {
+            grid-column: 1 / -1;
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .feed-error {
+            color: #dc2626;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .recent-feeds {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .feed-items {
+                grid-template-columns: 1fr;
+            }
+
+            .recent-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .recent-feed {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <div class="logo">
+                <span class="logo-icon">⌕</span>
+                <span>Campus Lost &amp; Found</span>
+            </div>
+
+            <div class="nav-buttons" id="navButtons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="signup.html" class="signup-btn">Sign Up</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO / SEARCH -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <h1>
+                Find What You Lost,<br>
+                Return What You Found
+            </h1>
+
+            <p>
+                The simplest way to reconnect with your misplaced belongings
+                on campus. Report lost items or search through community-found
+                items instantly.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="homeSearch"
+                    placeholder="Search for keys, backpack, water bottles..."
+                >
+
+                <button type="button" id="searchButton">
+                    Search Now
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+
+        <div class="section-heading">
+            <p>SIMPLE &amp; SECURE</p>
+            <h2>How It Works</h2>
+        </div>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+                <div class="step-icon">♧</div>
+
+                <h3>1. Report a Lost Item</h3>
+
+                <p>
+                    Lost something on campus? Submit a report with
+                    the item details, location and a clear photo.
+                </p>
+
+                <a class="step-action-link" href="./report-item.html">
+                    Report Lost Item
+                </a>
+            </div>
+
+
+            <div class="step-card">
+                <div class="step-icon">⌕</div>
+
+                <h3>2. Report a Found Item</h3>
+
+                <p>
+                    Found something on campus? Report it so its
+                    rightful owner can find and recover it.
+                </p>
+
+                <a class="step-action-link" href="./report-found-item.html">
+                    Report Found Item
+                </a>
+            </div>
+
+
+            <div class="step-card">
+                <div class="step-icon">♙</div>
+
+                <h3>3. Claim Your Item</h3>
+
+                <p>
+                    Browse reported items, identify your belongings
+                    and follow the claim process.
+                </p>
+
+                <a class="step-action-link" href="./found-items.html">
+                    Browse Found Items
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENTLY FOUND AND LOST ITEMS -->
+    <section class="recent-feeds">
+
+        <!-- RECENTLY FOUND -->
+        <div class="recent-feed">
+
+            <div class="recent-header">
+                <div>
+                    <p class="section-small-title">REAL-TIME FEED</p>
+                    <h2>Recently Found Items</h2>
+                </div>
+
+                <a href="found-items.html" class="browse-btn">
+                    Browse All Items →
+                </a>
+            </div>
+
+            <div class="feed-items" id="recentFoundItems">
+                <p class="feed-empty">Loading found items...</p>
+            </div>
+
+        </div>
+
+
+        <!-- RECENTLY LOST -->
+        <div class="recent-feed">
+
+            <div class="recent-header">
+                <div>
+                    <p class="section-small-title">REAL-TIME FEED</p>
+                    <h2>Recently Lost Items</h2>
+                </div>
+
+                <a href="lost-items.html" class="browse-btn">
+                    Browse All Lost Items →
+                </a>
+            </div>
+
+            <div class="feed-items" id="recentLostItems">
+                <p class="feed-empty">Loading lost items...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- POINTS SECTION -->
+    <section class="points-section">
+
+        <div class="points-container">
+
+            <div class="points-heading">
+
+                <div>
+                    <p class="section-small-title">
+                        CAMPUS CLAIMING COSTS
+                    </p>
+
+                    <h2>Points &amp; Safe Verification</h2>
+
+                    <p class="points-description">
+                        Our goal is to support a safe and organized
+                        campus lost-and-found process. Items can be
+                        reported and recovered through the platform.
+                    </p>
+                </div>
+
+                <div class="why-points">
+                    <h4>Why do points exist?</h4>
+
+                    <p>
+                        The points system is intended to support
+                        responsible participation and safe item recovery.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="points-packages">
+
+                <div class="package-card">
+                    <p class="package-name">BASIC</p>
+                    <h3>10 Points</h3>
+
+                    <div class="package-price">
+                        50 <span>Taka</span>
+                    </div>
+
+                    <p class="package-text">
+                        Perfect for simple claims on small lost items.
+                    </p>
+
+                    <button class="buy-btn" type="button">
+                        Buy Now
+                    </button>
+                </div>
+
+
+                <div class="package-card popular">
+
+                    <span class="popular-label">MOST POPULAR</span>
+
+                    <p class="package-name">STANDARD</p>
+                    <h3>25 Points</h3>
+
+                    <div class="package-price">
+                        100 <span>Taka</span>
+                    </div>
+
+                    <p class="package-text">
+                        Best overall value for active students.
+                    </p>
+
+                    <button class="buy-btn popular-btn" type="button">
+                        Buy Now
+                    </button>
+
+                </div>
+
+
+                <div class="package-card">
+                    <p class="package-name">PREMIUM</p>
+                    <h3>50 Points</h3>
+
+                    <div class="package-price">
+                        175 <span>Taka</span>
+                    </div>
+
+                    <p class="package-text">
+                        Great for active campus users.
+                    </p>
+
+                    <button class="buy-btn" type="button">
+                        Buy Now
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const API_URL = "http://localhost:3000";
+
+
+        // =====================================
+        // IMAGE URL HANDLER
+        // Supports Cloudinary and old local images
+        // =====================================
+
+        function resolveImageUrl(imageUrl) {
+
+            if (!imageUrl) return "";
+
+            let url;
+
+            if (/^https?:\/\//i.test(imageUrl)) {
+
+                // Cloudinary or another complete URL
+                url = imageUrl;
+
+            } else if (imageUrl.startsWith("/")) {
+
+                // Legacy local image path
+                url = API_URL + imageUrl;
+
+            } else {
+
+                // Legacy image filename in uploads
+                url = API_URL + "/uploads/" +
+                    encodeURIComponent(imageUrl);
+
+            }
+
+            return url + (url.includes("?") ? "&" : "?") +
+                "t=" + Date.now();
+
+        }
+
+
+        // =====================================
+        // DYNAMIC NAVIGATION
+        // Profile photo + My Profile + Logout
+        // =====================================
+
+        async function updateNavigation() {
+
+            const navButtons = document.getElementById("navButtons");
+
+            const token = localStorage.getItem("token");
+
+            const user = JSON.parse(
+                localStorage.getItem("user") || "null"
+            );
+
+            if (!navButtons) return;
+
+            if (token && user) {
+
+                navButtons.innerHTML = `
+                    <a href="profile.html"
+                       class="profile-nav-link"
+                       id="myProfileLink">
+
+                        <span class="profile-nav-avatar"
+                              id="navProfileAvatar">
+
+                            ${user.name
+                                ? user.name.charAt(0).toUpperCase()
+                                : "U"}
+
+                        </span>
+
+                        <span>My Profile</span>
+
+                    </a>
+
+                    <button
+                        type="button"
+                        class="signup-btn"
+                        id="homeLogoutButton">
+
+                        Logout
+
+                    </button>
+                `;
+
+
+                // Fetch latest profile information
+                try {
+
+                    const response = await fetch(
+                        API_URL + "/api/profile",
+                        {
+                            headers: {
+                                "Authorization": "Bearer " + token
+                            }
+                        }
+                    );
+
+                    if (response.ok) {
+
+                        const result = await response.json();
+
+                        const profile =
+                            result.profile || result.user || result;
+
+                        const avatar = document.getElementById(
+                            "navProfileAvatar"
+                        );
+
+                        if (avatar && profile.profile_image_url) {
+
+                            const image = document.createElement("img");
+
+                            image.src = resolveImageUrl(
+                                profile.profile_image_url
+                            );
+
+                            image.alt = "My profile photo";
+
+                            image.onerror = function() {
+
+                                avatar.textContent = profile.name
+                                    ? profile.name.charAt(0).toUpperCase()
+                                    : (user.name
+                                        ? user.name.charAt(0).toUpperCase()
+                                        : "U");
+
+                            };
+
+                            avatar.replaceChildren(image);
+
+                        } else if (avatar) {
+
+                            avatar.textContent = profile.name
+                                ? profile.name.charAt(0).toUpperCase()
+                                : (user.name
+                                    ? user.name.charAt(0).toUpperCase()
+                                    : "U");
+
+                        }
+
+                    }
+
+                } catch (error) {
+
+                    console.error(
+                        "Could not load navbar profile photo:",
+                        error
+                    );
+
+                }
+
+
+                // LOGOUT
+                document.getElementById(
+                    "homeLogoutButton"
+                ).addEventListener("click", function() {
+
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+
+                    sessionStorage.removeItem("token");
+                    sessionStorage.removeItem("user");
+
+                    window.location.href = "index.html";
+
+                });
+
+            } else {
+
+                navButtons.innerHTML = `
+                    <a href="login.html" class="login-btn">Login</a>
+                    <a href="signup.html" class="signup-btn">Sign Up</a>
+                `;
+
+            }
+
+        }
+
+        updateNavigation();
+
+
+        // =====================================
+        // SEARCH
+        // =====================================
+
+        const homeSearch = document.getElementById("homeSearch");
+
+        const searchButton = document.getElementById("searchButton");
+
+        function searchItems() {
+
+            const searchValue = homeSearch.value.trim();
+
+            if (searchValue) {
+
+                window.location.href =
+                    "found-items.html?search=" +
+                    encodeURIComponent(searchValue);
+
+            } else {
+
+                window.location.href = "found-items.html";
+
+            }
+
+        }
+
+        searchButton.addEventListener("click", searchItems);
+
+        homeSearch.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                searchItems();
+            }
+
+        });
+
+
+        // =====================================
+        // DATE FORMAT
+        // =====================================
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Date not available";
+            }
+
+            const date = new Date(dateValue);
+
+            if (Number.isNaN(date.getTime())) {
+                return dateValue;
+            }
+
+            return date.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            });
+
+        }
+
+
+        // =====================================
+        // SUPPORT ARRAY OR OBJECT API RESPONSES
+        // =====================================
+
+        function getItemsFromResponse(result) {
+
+            if (Array.isArray(result)) {
+                return result;
+            }
+
+            if (Array.isArray(result.items)) {
+                return result.items;
+            }
+
+            if (Array.isArray(result.data)) {
+                return result.data;
+            }
+
+            return [];
+
+        }
+
+
+        // =====================================
+        // CREATE ITEM CARD
+        // =====================================
+
+        function createItemCard(item, type) {
+
+            const card = document.createElement("article");
+            card.className = "feed-card";
+
+            const imageBox = document.createElement("div");
+            imageBox.className = "feed-image";
+
+            if (item.image) {
+
+                const img = document.createElement("img");
+
+                img.src = resolveImageUrl(item.image);
+
+                img.alt = item.item_name || "Reported item";
+
+                img.onerror = function() {
+
+                    img.remove();
+                    imageBox.textContent = "Image unavailable";
+
+                };
+
+                imageBox.appendChild(img);
+
+            } else {
+
+                imageBox.textContent = "No image uploaded";
+
+            }
+
+
+            const details = document.createElement("div");
+            details.className = "feed-details";
+
+            const category = document.createElement("span");
+            category.className = "feed-category";
+            category.textContent = item.category || "OTHER";
+
+            const title = document.createElement("h3");
+            title.textContent = item.item_name || "Unnamed item";
+
+            const location = document.createElement("p");
+
+            location.textContent =
+                "Location: " + (item.location || "Not available");
+
+            const date = document.createElement("p");
+
+            date.textContent =
+                (type === "found" ? "Found: " : "Lost: ") +
+                formatDate(item.date);
+
+            details.append(category, title, location, date);
+
+            card.append(imageBox, details);
+
+            return card;
+
+        }
+
+
+        // =====================================
+        // LOAD ITEMS
+        // =====================================
+
+        async function loadRecentItems(endpoint, containerId, type) {
+
+            const container = document.getElementById(containerId);
+
+            try {
+
+                const response = await fetch(API_URL + endpoint);
+
+                if (!response.ok) {
+                    throw new Error("Could not load items.");
+                }
+
+                const result = await response.json();
+
+                const items = getItemsFromResponse(result);
+
+
+                // =====================================
+                // FILTER CLAIMED FOUND ITEMS
+                // =====================================
+
+                // Only the Recently Found section is filtered.
+                // Recently Lost items remain unchanged.
+
+                const visibleItems = type === "found"
+
+                    ? items.filter(item =>
+                        item.claim_status !== "claimed" &&
+                        item.claimed !== true
+                    )
+
+                    : items;
+
+
+                container.replaceChildren();
+
+                if (visibleItems.length === 0) {
+
+                    const empty = document.createElement("p");
+
+                    empty.className = "feed-empty";
+
+                    empty.textContent =
+                        "No " + type + " items available yet.";
+
+                    container.appendChild(empty);
+
+                    return;
+
+                }
+
+
+                // Show the four newest visible records
+                visibleItems.slice(0, 4).forEach(item => {
+
+                    container.appendChild(
+                        createItemCard(item, type)
+                    );
+
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Error loading " + type + " items:",
+                    error
+                );
+
+                container.replaceChildren();
+
+                const errorMessage = document.createElement("p");
+
+                errorMessage.className = "feed-empty feed-error";
+
+                errorMessage.textContent =
+                    "Unable to load " + type +
+                    " items. Please try again later.";
+
+                container.appendChild(errorMessage);
+
+            }
+
+        }
+
+
+        // =====================================
+        // INITIAL LOAD
+        // =====================================
+
+        loadRecentItems(
+            "/api/found-items",
+            "recentFoundItems",
+            "found"
+        );
+
+        loadRecentItems(
+            "/api/lost-items",
+            "recentLostItems",
+            "lost"
+        );
+
+
+        // =====================================
+        // POINTS BUTTONS
+        // =====================================
+
+        document.querySelectorAll(".buy-btn").forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                alert("Points purchasing is not available yet.");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

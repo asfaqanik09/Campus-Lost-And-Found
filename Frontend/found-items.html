@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Found Items - Campus Lost &amp; Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .found-page {
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        .found-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .found-nav-inner {
+            max-width: 1180px;
+            min-height: 65px;
+            margin: auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .found-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .found-logo-icon {
+            background: #2563eb;
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .found-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .found-nav-links a {
+            color: #334155;
+            font-size: 13px;
+        }
+
+        .found-nav-links .active-link {
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 9px 14px;
+            border-radius: 6px;
+        }
+
+        .found-nav-links .found-login-btn {
+            color: #ffffff;
+            background: #2563eb;
+            padding: 9px 16px;
+            border-radius: 6px;
+        }
+
+        /* Profile link and circular avatar matching the homepage navbar */
+        .found-nav-links .profile-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #334155;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .profile-nav-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            border: 2px solid #dbeafe;
+        }
+
+        .profile-nav-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .found-content {
+            max-width: 1180px;
+            margin: auto;
+            padding: 45px 20px 70px;
+        }
+
+        .found-title h1 {
+            font-size: 32px;
+            color: #111827;
+            margin-bottom: 9px;
+        }
+
+        .found-title p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .found-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin: 28px 0 30px;
+        }
+
+        .found-categories {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .found-category {
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: #ffffff;
+            color: #475569;
+            padding: 8px 15px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .found-category.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .found-search {
+            width: 270px;
+            max-width: 100%;
+            height: 38px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px;
+            color: #94a3b8;
+        }
+
+        .found-search input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 12px;
+            background: transparent;
+        }
+
+        .found-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .found-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .found-card-image {
+            height: 210px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .found-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .found-card-details {
+            padding: 17px;
+            min-height: 115px;
+        }
+
+        .found-card-details h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        .found-card-details p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 6px 0;
+        }
+
+        .found-card-footer {
+            border-top: 1px solid #f1f5f9;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .found-points {
+            background: #ecfdf5;
+            color: #059669;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 5px;
+        }
+
+        .found-claim-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 15px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .found-claim-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .found-claim-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .found-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 50px;
+        }
+
+        .found-pagination button {
+            min-width: 35px;
+            padding: 9px 12px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .found-pagination button.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .found-empty {
+            grid-column: 1 / -1;
+            padding: 50px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+
+        /* CLAIM PROOF MODAL */
+        .claim-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.65);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .claim-modal.open {
+            display: flex;
+        }
+
+        .claim-modal-content {
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .claim-modal-content h2 {
+            color: #111827;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .claim-modal-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .claim-form-group {
+            margin: 15px 0;
+        }
+
+        .claim-form-group label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .claim-form-group input[type="file"],
+        .claim-form-group textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 11px;
+            font: inherit;
+            font-size: 13px;
+            background: #ffffff;
+        }
+
+        .claim-form-group textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .claim-form-hint {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .claim-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .claim-modal-actions button {
+            border: 0;
+            border-radius: 6px;
+            padding: 10px 17px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .claim-cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .claim-submit-btn {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .claim-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .claim-form-message {
+            min-height: 18px;
+            margin-top: 12px;
+            color: #dc2626;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .claim-modal-content {
+                padding: 19px;
+            }
+
+            .claim-modal-actions {
+                flex-direction: column-reverse;
+            }
+
+            .claim-modal-actions button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .found-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .found-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .found-nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .found-nav-links {
+                gap: 12px;
+            }
+
+            .found-content {
+                padding: 30px 16px;
+            }
+
+            .found-title h1 {
+                font-size: 26px;
+            }
+
+            .found-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .found-search {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="found-page">
+
+    <header class="found-navbar">
+
+        <nav class="found-nav-inner">
+
+            <a href="index.html" class="found-logo">
+                <span class="found-logo-icon">⌕</span>
+                <span>Campus Lost &amp; Found</span>
+            </a>
+
+            <div class="found-nav-links" id="foundNavLinks">
+
+                <a href="found-items.html" class="active-link">
+                    Browse Items
+                </a>
+
+                <a href="#" id="reportLink">
+                    Report Item
+                </a>
+
+                <a href="#" id="pointsLink">
+                    My Points
+                </a>
+
+                <a href="login.html" class="found-login-btn" id="authNavLink">
+                    Login
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="found-content">
+
+        <div class="found-title">
+
+            <h1>Found Items</h1>
+
+            <p>
+                Browse items found around campus.
+                Use your points to claim yours.
+            </p>
+
+        </div>
+
+        <div class="found-toolbar">
+
+            <div class="found-categories">
+
+                <button class="found-category active"
+                        data-category="All">
+                    All
+                </button>
+
+                <button class="found-category"
+                        data-category="Electronics">
+                    Electronics
+                </button>
+
+                <button class="found-category"
+                        data-category="Accessories">
+                    Accessories
+                </button>
+
+                <button class="found-category"
+                        data-category="Bags">
+                    Bags
+                </button>
+
+                <button class="found-category"
+                        data-category="ID Cards">
+                    ID Cards
+                </button>
+
+                <button class="found-category"
+                        data-category="Others">
+                    Others
+                </button>
+
+            </div>
+
+            <label class="found-search">
+
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="foundSearch"
+                    placeholder="Search found items..."
+                    aria-label="Search found items"
+                >
+
+            </label>
+
+        </div>
+
+        <section class="found-grid" id="foundGrid">
+        </section>
+
+        <div class="found-pagination" id="foundPagination">
+        </div>
+
+    </main>
+
+
+    <!-- CLAIM SUBMISSION MODAL -->
+    <div class="claim-modal" id="claimModal" aria-hidden="true">
+        <div class="claim-modal-content" role="dialog" aria-modal="true"
+             aria-labelledby="claimModalTitle">
+
+            <h2 id="claimModalTitle">Submit Item Claim</h2>
+
+            <p class="claim-modal-description" id="claimModalDescription">
+                Provide a short explanation and upload evidence to help the administrator verify ownership.
+            </p>
+
+            <form id="claimForm">
+
+                <div class="claim-form-group">
+                    <label for="claimMessage">Why does this item belong to you? *</label>
+
+                    <textarea
+                        id="claimMessage"
+                        name="message"
+                        minlength="10"
+                        maxlength="1000"
+                        required
+                        placeholder="Describe identifying details that only the owner may know..."
+                    ></textarea>
+
+                    <p class="claim-form-hint">
+                        Enter at least 10 characters. Maximum 1,000 characters.
+                    </p>
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="claimProofPhoto">Proof Photo *</label>
+
+                    <input
+                        type="file"
+                        id="claimProofPhoto"
+                        name="proofPhoto"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    >
+
+                    <p class="claim-form-hint">
+                        Accepted: JPG, PNG, WEBP. Maximum size: 5 MB.
+                    </p>
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="claimProofDocument">Proof Document (PDF) *</label>
+
+                    <input
+                        type="file"
+                        id="claimProofDocument"
+                        name="proofDocument"
+                        accept="application/pdf,.pdf"
+                        required
+                    >
+
+                    <p class="claim-form-hint">
+                        Upload a PDF document that supports your claim. Maximum size: 10 MB.
+                    </p>
+                </div>
+
+                <div class="claim-form-message" id="claimFormMessage" role="alert"></div>
+
+                <div class="claim-modal-actions">
+
+                    <button type="button" class="claim-cancel-btn" id="claimCancelButton">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="claim-submit-btn" id="claimSubmitButton">
+                        Submit Claim
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    const API_URL = "http://localhost:3000";
+
+    let items = [];
+    let selectedCategory = "All";
+    let currentPage = 1;
+
+    const pageSize = 6;
+
+    const grid = document.getElementById("foundGrid");
+    const pagination = document.getElementById("foundPagination");
+    const searchInput = document.getElementById("foundSearch");
+    const categoryButtons = document.querySelectorAll(".found-category");
+
+
+    // =====================================
+    // CLOUDINARY AND LOCAL IMAGE SUPPORT
+    // =====================================
+
+    function resolveImageUrl(imageUrl) {
+
+        if (!imageUrl) return "";
+
+        let url;
+
+        if (/^https?:\/\//i.test(imageUrl)) {
+
+            // Cloudinary or another complete image URL
+            url = imageUrl;
+
+        } else if (imageUrl.startsWith("/")) {
+
+            // Legacy local image path
+            url = API_URL + imageUrl;
+
+        } else {
+
+            // Legacy local image filename
+            url = API_URL + "/uploads/" +
+                encodeURIComponent(imageUrl);
+
+        }
+
+        return url + (url.includes("?") ? "&" : "?") +
+            "t=" + Date.now();
+
+    }
+
+
+    // =====================================
+    // LOAD FOUND ITEMS
+    // =====================================
+
+    async function loadFoundItems() {
+
+        grid.textContent = "Loading found items...";
+
+        try {
+
+            const response = await fetch(
+                API_URL + "/api/found-items"
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to load found items");
+            }
+
+            items = await response.json();
+
+            if (!Array.isArray(items)) {
+                throw new Error("Invalid API response");
+            }
+
+            renderItems();
+
+        } catch (error) {
+
+            console.error("Error loading found items:", error);
+
+            grid.textContent =
+                "Unable to load items. Please check your Backend server.";
+
+            pagination.replaceChildren();
+
+        }
+
+    }
+
+
+    // =====================================
+    // FORMAT DATE
+    // =====================================
+
+    function formatDate(value) {
+
+        if (!value) {
+            return "Not specified";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not specified";
+        }
+
+        return date.toLocaleDateString("en-US", {
+            timeZone: "Asia/Dhaka",
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        });
+
+    }
+
+
+    // =====================================
+    // CLAIM SUBMISSION WITH PHOTO AND PDF
+    // =====================================
+
+    const claimModal = document.getElementById("claimModal");
+    const claimForm = document.getElementById("claimForm");
+    const claimMessageInput = document.getElementById("claimMessage");
+    const claimPhotoInput = document.getElementById("claimProofPhoto");
+    const claimDocumentInput = document.getElementById("claimProofDocument");
+    const claimFormMessage = document.getElementById("claimFormMessage");
+    const claimSubmitButton = document.getElementById("claimSubmitButton");
+    const claimModalTitle = document.getElementById("claimModalTitle");
+    const claimModalDescription = document.getElementById("claimModalDescription");
+
+    let selectedClaimItem = null;
+    let selectedClaimButton = null;
+    let selectedClaimButtonText = "";
+
+
+    function closeClaimModal() {
+
+        claimModal.classList.remove("open");
+        claimModal.setAttribute("aria-hidden", "true");
+
+        claimForm.reset();
+
+        claimFormMessage.textContent = "";
+        claimSubmitButton.disabled = false;
+        claimSubmitButton.textContent = "Submit Claim";
+
+        selectedClaimItem = null;
+        selectedClaimButton = null;
+
+    }
+
+
+    document.getElementById("claimCancelButton")
+        .addEventListener("click", closeClaimModal);
+
+
+    claimModal.addEventListener("click", event => {
+
+        if (event.target === claimModal) {
+            closeClaimModal();
+        }
+
+    });
+
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            claimModal.classList.contains("open")
+        ) {
+            closeClaimModal();
+        }
+
+    });
+
+
+    // Open the evidence form after checking login and claim points.
+    function submitClaim(item, claimButton) {
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+
+            alert("Please log in before claiming an item.");
+
+            window.location.href = "login.html";
+
+            return;
+
+        }
+
+        const claimPoints = Number(item.claim_points || 0);
+
+        if (!Number.isSafeInteger(claimPoints) || claimPoints <= 0) {
+
+            alert(
+                "The administrator has not assigned valid claim points to this item yet."
+            );
+
+            return;
+
+        }
+
+        const confirmed = confirm(
+            `You need ${claimPoints} points to claim "${item.item_name}".\n\nYou must provide a proof photo and a PDF document. Do you want to continue?`
+        );
+
+        if (!confirmed) return;
+
+        selectedClaimItem = item;
+        selectedClaimButton = claimButton;
+        selectedClaimButtonText = claimButton.textContent;
+
+        claimModalTitle.textContent =
+            "Claim: " + (item.item_name || "Found Item");
+
+        claimModalDescription.textContent =
+            `This claim costs ${claimPoints} points. Explain why the item belongs to you and provide both required proof files for administrator review.`;
+
+        claimForm.reset();
+        claimFormMessage.textContent = "";
+
+        claimModal.classList.add("open");
+        claimModal.setAttribute("aria-hidden", "false");
+
+        claimMessageInput.focus();
+
+    }
+
+
+    // Submit claim and proof files as multipart FormData.
+    claimForm.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+
+            alert("Your login session has expired. Please log in again.");
+
+            window.location.href = "login.html";
+
+            return;
+
+        }
+
+        if (!selectedClaimItem || !selectedClaimButton) {
+
+            claimFormMessage.textContent =
+                "Please select an item to claim again.";
+
+            return;
+
+        }
+
+        const message = claimMessageInput.value.trim();
+
+        const photo = claimPhotoInput.files[0];
+
+        const documentFile = claimDocumentInput.files[0];
+
+
+        // Validate explanation.
+        if (message.length < 10) {
+
+            claimFormMessage.textContent =
+                "Please enter at least 10 characters explaining your claim.";
+
+            claimMessageInput.focus();
+
+            return;
+
+        }
+
+        if (message.length > 1000) {
+
+            claimFormMessage.textContent =
+                "Your message cannot exceed 1,000 characters.";
+
+            return;
+
+        }
+
+
+        // Both files are mandatory.
+        if (!photo || !documentFile) {
+
+            claimFormMessage.textContent =
+                "Both a proof photo and a PDF document are required.";
+
+            return;
+
+        }
+
+
+        // Validate photo format.
+        const allowedPhotoTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedPhotoTypes.includes(photo.type)) {
+
+            claimFormMessage.textContent =
+                "Please select a JPG, PNG, or WEBP proof photo.";
+
+            claimPhotoInput.focus();
+
+            return;
+
+        }
+
+
+        // Validate photo size.
+        if (photo.size > 5 * 1024 * 1024) {
+
+            claimFormMessage.textContent =
+                "The proof photo must be 5 MB or smaller.";
+
+            return;
+
+        }
+
+
+        // Validate PDF format.
+        if (
+            documentFile.type !== "application/pdf" &&
+            !documentFile.name.toLowerCase().endsWith(".pdf")
+        ) {
+
+            claimFormMessage.textContent =
+                "Please select a PDF proof document.";
+
+            claimDocumentInput.focus();
+
+            return;
+
+        }
+
+
+        // Validate PDF size.
+        if (documentFile.size > 10 * 1024 * 1024) {
+
+            claimFormMessage.textContent =
+                "The PDF document must be 10 MB or smaller.";
+
+            return;
+
+        }
+
+
+        const claimPoints = Number(selectedClaimItem.claim_points || 0);
+
+        const originalButtonText = selectedClaimButtonText;
+
+
+        // Prepare multipart form data.
+        const formData = new FormData();
+
+        formData.append("itemType", "found");
+
+        formData.append(
+            "itemId",
+            String(selectedClaimItem.id)
+        );
+
+        formData.append("message", message);
+
+        formData.append("proofPhoto", photo);
+
+        formData.append("proofDocument", documentFile);
+
+
+        try {
+
+            claimSubmitButton.disabled = true;
+
+            claimSubmitButton.textContent = "Uploading proof...";
+
+            claimFormMessage.style.color = "#64748b";
+
+            claimFormMessage.textContent =
+                "Uploading your proof files and submitting the claim...";
+
+
+            selectedClaimButton.disabled = true;
+
+            selectedClaimButton.textContent = "Submitting...";
+
+
+            const response = await fetch(
+                API_URL + "/api/claims",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    },
+
+                    body: formData
+                }
+            );
+
+
+            const result = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message || "Could not submit your claim."
+                );
+
+            }
+
+
+            // Update locally saved point balance.
+            const savedUser = localStorage.getItem("user");
+
+            if (
+                savedUser &&
+                result.points_balance !== undefined
+            ) {
+
+                try {
+
+                    const user = JSON.parse(savedUser);
+
+                    user.points_balance = result.points_balance;
+
+                    localStorage.setItem(
+                        "user",
+                        JSON.stringify(user)
+                    );
+
+                } catch (storageError) {
+
+                    console.error(
+                        "Could not update saved user balance:",
+                        storageError
+                    );
+
+                }
+
+            }
+
+
+            const successMessage =
+                (result.message || "Claim submitted successfully!") +
+                `\nPoints deducted: ${claimPoints}` +
+                `\nRemaining points: ${result.points_balance}`;
+
+
+            selectedClaimButton.textContent = "Claim Submitted";
+
+            selectedClaimButton.disabled = true;
+
+
+            closeClaimModal();
+
+            alert(successMessage);
+
+
+        } catch (error) {
+
+            console.error("Claim submission error:", error);
+
+            claimFormMessage.style.color = "#dc2626";
+
+            claimFormMessage.textContent = error.message;
+
+
+            selectedClaimButton.disabled = false;
+
+            selectedClaimButton.textContent = originalButtonText;
+
+
+            claimSubmitButton.disabled = false;
+
+            claimSubmitButton.textContent = "Submit Claim";
+
+        }
+
+    });
+
+
+    // =====================================
+    // DISPLAY FOUND ITEMS
+    // =====================================
+
+    function renderItems() {
+
+        const search =
+            searchInput.value.trim().toLowerCase();
+
+        const filtered = items.filter(item => {
+
+            // Hide items that have already been claimed.
+            const isClaimed =
+                item.claim_status === "claimed" ||
+                item.claimed === true;
+
+            const categoryMatch =
+                selectedCategory === "All" ||
+                (item.category || "").toLowerCase() ===
+                selectedCategory.toLowerCase();
+
+            const searchText = [
+                item.item_name,
+                item.category,
+                item.location
+            ].join(" ").toLowerCase();
+
+            return !isClaimed &&
+                   categoryMatch &&
+                   searchText.includes(search);
+
+        });
+
+
+        const totalPages =
+            Math.ceil(filtered.length / pageSize);
+
+        currentPage = Math.max(
+            1,
+            Math.min(currentPage, totalPages || 1)
+        );
+
+        const start =
+            (currentPage - 1) * pageSize;
+
+        const visible =
+            filtered.slice(start, start + pageSize);
+
+        grid.replaceChildren();
+
+
+        if (visible.length === 0) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "found-empty";
+
+            empty.textContent = "No found items available.";
+
+            grid.appendChild(empty);
+
+        }
+
+
+        visible.forEach(item => {
+
+            const card = document.createElement("article");
+
+            card.className = "found-card";
+
+
+            // IMAGE
+            const imageBox = document.createElement("div");
+
+            imageBox.className = "found-card-image";
+
+            if (item.image) {
+
+                const img = document.createElement("img");
+
+                // Cloudinary and legacy local images
+                img.src = resolveImageUrl(item.image);
+
+                img.alt = item.item_name || "Found item";
+
+                img.onerror = function() {
+
+                    img.remove();
+
+                    imageBox.textContent = "Image unavailable";
+
+                };
+
+                imageBox.appendChild(img);
+
+            } else {
+
+                imageBox.textContent = "No image uploaded";
+
+            }
+
+
+            // ITEM DETAILS
+            const details = document.createElement("div");
+
+            details.className = "found-card-details";
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                item.item_name || "Unnamed item";
+
+            const location = document.createElement("p");
+
+            location.textContent =
+                "⌖  " + (item.location || "Unknown location");
+
+            const date = document.createElement("p");
+
+            date.textContent =
+                "▢  Found: " + formatDate(item.date);
+
+            details.append(title, location, date);
+
+
+            // FOOTER
+            const footer = document.createElement("div");
+
+            footer.className = "found-card-footer";
+
+            const points = document.createElement("span");
+
+            points.className = "found-points";
+
+            const claimPoints = Number(item.claim_points || 0);
+
+            points.textContent = claimPoints > 0
+                ? claimPoints + " Points"
+                : "Points not assigned";
+
+
+            const claimButton = document.createElement("button");
+
+            claimButton.className = "found-claim-btn";
+
+            claimButton.textContent = "Claim Item";
+
+            claimButton.addEventListener("click", async () => {
+
+                submitClaim(item, claimButton);
+
+            });
+
+
+            footer.append(points, claimButton);
+
+            card.append(imageBox, details, footer);
+
+            grid.appendChild(card);
+
+        });
+
+
+        // PAGINATION
+        pagination.replaceChildren();
+
+        for (let page = 1; page <= totalPages; page++) {
+
+            const button = document.createElement("button");
+
+            button.textContent = page;
+
+            button.className =
+                page === currentPage ? "active" : "";
+
+            button.addEventListener("click", () => {
+
+                currentPage = page;
+
+                renderItems();
+
+            });
+
+            pagination.appendChild(button);
+
+        }
+
+
+        if (currentPage < totalPages) {
+
+            const next = document.createElement("button");
+
+            next.textContent = "Next →";
+
+            next.addEventListener("click", () => {
+
+                currentPage++;
+
+                renderItems();
+
+            });
+
+            pagination.appendChild(next);
+
+        }
+
+    }
+
+
+    // =====================================
+    // CATEGORY FILTER
+    // =====================================
+
+    categoryButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedCategory = button.dataset.category;
+
+            currentPage = 1;
+
+            categoryButtons.forEach(b => {
+
+                b.classList.toggle("active", b === button);
+
+            });
+
+            renderItems();
+
+        });
+
+    });
+
+
+    // =====================================
+    // SEARCH
+    // =====================================
+
+    searchInput.addEventListener("input", () => {
+
+        currentPage = 1;
+
+        renderItems();
+
+    });
+
+
+    // =====================================
+    // EXISTING PLACEHOLDER NAVIGATION
+    // =====================================
+
+    document.getElementById("reportLink")
+        .addEventListener("click", event => {
+
+            event.preventDefault();
+
+            alert("Report Item page will be created next.");
+
+        });
+
+
+    document.getElementById("pointsLink")
+        .addEventListener("click", event => {
+
+            event.preventDefault();
+
+            alert("My Points page will be created later.");
+
+        });
+
+
+    // =====================================
+    // LOGIN-AWARE NAVIGATION
+    // =====================================
+
+    async function updateAuthNavigation() {
+
+        const navLinks = document.getElementById("foundNavLinks");
+        const authLink = document.getElementById("authNavLink");
+        const token = localStorage.getItem("token");
+        const savedUser = localStorage.getItem("user");
+
+        if (!navLinks || !authLink) return;
+
+        // Keep Login visible when the user is not logged in.
+        if (!token || !savedUser) {
+            authLink.href = "login.html";
+            authLink.className = "found-login-btn";
+            authLink.textContent = "Login";
+            authLink.onclick = null;
+
+            const oldLogout = document.getElementById("foundLogoutLink");
+            if (oldLogout) oldLogout.remove();
+
+            return;
+        }
+
+        let user;
+
+        try {
+            user = JSON.parse(savedUser);
+        } catch (error) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            authLink.href = "login.html";
+            authLink.className = "found-login-btn";
+            authLink.textContent = "Login";
+
+            const oldLogout = document.getElementById("foundLogoutLink");
+            if (oldLogout) oldLogout.remove();
+
+            return;
+        }
+
+        // Display the circular avatar and My Profile link.
+        authLink.href = user.role === "admin"
+            ? "admin.html#settings"
+            : "profile.html";
+
+        authLink.className = "profile-nav-link";
+        authLink.onclick = null;
+
+        authLink.innerHTML = `
+            <span class="profile-nav-avatar" id="navProfileAvatar">
+                ${user.name ? user.name.charAt(0).toUpperCase() : "U"}
+            </span>
+            <span>My Profile</span>
+        `;
+
+        // Fetch the latest profile photo from the backend.
+        try {
+            const response = await fetch(API_URL + "/api/profile", {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                const profile = result.profile || result.user || result;
+                const avatar = document.getElementById("navProfileAvatar");
+
+                if (avatar && profile.profile_image_url) {
+                    const image = document.createElement("img");
+                    image.src = resolveImageUrl(profile.profile_image_url);
+                    image.alt = "My profile photo";
+
+                    image.onerror = function() {
+                        avatar.textContent = profile.name
+                            ? profile.name.charAt(0).toUpperCase()
+                            : (user.name ? user.name.charAt(0).toUpperCase() : "U");
+                    };
+
+                    avatar.replaceChildren(image);
+
+                } else if (avatar) {
+                    avatar.textContent = profile.name
+                        ? profile.name.charAt(0).toUpperCase()
+                        : (user.name ? user.name.charAt(0).toUpperCase() : "U");
+                }
+            }
+
+        } catch (error) {
+            // Keep the initial-based avatar if the profile photo cannot be loaded.
+            console.error("Could not load navbar profile photo:", error);
+        }
+
+        // Add the Logout button beside My Profile.
+        let logoutLink = document.getElementById("foundLogoutLink");
+
+        if (!logoutLink) {
+            logoutLink = document.createElement("a");
+            logoutLink.id = "foundLogoutLink";
+            logoutLink.href = "#";
+            logoutLink.className = "found-login-btn";
+            logoutLink.textContent = "Logout";
+
+            logoutLink.addEventListener("click", event => {
+                event.preventDefault();
+
+                localStorage.removeItem("token");
+                localStorage.removeItem("user");
+                sessionStorage.removeItem("token");
+                sessionStorage.removeItem("user");
+
+                window.location.href = "index.html";
+            });
+
+            navLinks.appendChild(logoutLink);
+        }
+    }
+
+
+    updateAuthNavigation();
+
+
+    // =====================================
+    // INITIAL LOAD
+    // =====================================
+
+    loadFoundItems();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Campus Lost & Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+
+    <main class="login-wrapper">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                <span class="login-logo-icon">⌕</span>
+                <span>CAMPUS LOST & FOUND</span>
+            </div>
+
+            <div class="login-heading">
+                <h1>Welcome Back!</h1>
+                <p>Sign in to your account to find your lost items</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">
+                        University Email <span>*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your university email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        Password <span>*</span>
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-eye"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            ◉
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="main-login-btn"
+                    id="loginButton"
+                >
+                    Log In
+                </button>
+
+                <p
+                    id="loginMessage"
+                    role="status"
+                    aria-live="polite"
+                    style="text-align:center; margin-top:12px; font-size:14px;"
+                ></p>
+
+                <div class="or-divider">
+                    <span></span>
+                    <p>OR</p>
+                    <span></span>
+                </div>
+
+                <button
+                    type="button"
+                    class="google-login-btn"
+                    id="googleLogin"
+                >
+                    <span class="google-icon">G</span>
+                    Sign in with Google
+                </button>
+
+            </form>
+
+            <div class="login-signup">
+                <span>Don't have an account?</span>
+                <a href="signup.html">Sign Up</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        // =====================================
+        // SHOW / HIDE PASSWORD
+        // =====================================
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                togglePassword.setAttribute(
+                    "aria-label",
+                    "Hide password"
+                );
+
+            } else {
+
+                passwordInput.type = "password";
+
+                togglePassword.setAttribute(
+                    "aria-label",
+                    "Show password"
+                );
+
+            }
+
+        });
+
+
+        // =====================================
+        // LOGIN API CONNECTION
+        // =====================================
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password = passwordInput.value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging In...";
+            loginMessage.textContent = "";
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:3000/api/auth/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.ok && data.token && data.user) {
+
+                    // SAVE TOKEN
+                    localStorage.setItem(
+                        "token",
+                        data.token
+                    );
+
+                    // SAVE USER INFORMATION
+                    localStorage.setItem(
+                        "user",
+                        JSON.stringify(data.user)
+                    );
+
+                    // CLEAR OLD SESSION DATA
+                    sessionStorage.removeItem("token");
+                    sessionStorage.removeItem("user");
+
+                    loginMessage.style.color = "green";
+                    loginMessage.textContent = "Login successful!";
+
+                    loginForm.reset();
+
+                    // =====================================
+                    // REDIRECT BASED ON USER ROLE
+                    // =====================================
+
+                    setTimeout(function() {
+
+                        if (data.user.role === "admin") {
+
+                            // ADMIN DASHBOARD
+                            window.location.href = "admin.html";
+
+                        } else {
+
+                            // NORMAL USER HOMEPAGE
+                            window.location.href = "index.html";
+
+                        }
+
+                    }, 1000);
+
+                } else {
+
+                    loginMessage.style.color = "red";
+
+                    loginMessage.textContent =
+                        data.message || "Login failed!";
+
+                }
+
+            } catch (error) {
+
+                console.error("Login error:", error);
+
+                loginMessage.style.color = "red";
+
+                loginMessage.textContent =
+                    "Cannot connect to Backend. Check your server.";
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Log In";
+
+            }
+
+        });
+
+
+        // =====================================
+        // FORGOT PASSWORD
+        // =====================================
+
+        document.getElementById("forgotPassword")
+            .addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                alert("Password recovery is not available yet.");
+
+            });
+
+
+        // =====================================
+        // GOOGLE SIGN-IN
+        // =====================================
+
+        document.getElementById("googleLogin")
+            .addEventListener("click", function() {
+
+                alert("Google Sign-In is not connected yet.");
+
+            });
+
+    </script>
+
+</body>
+
+</html>

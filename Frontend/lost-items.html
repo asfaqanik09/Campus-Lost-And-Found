@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Items - Campus Lost & Found</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f9fc;
+            color: #17233c;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            color: #10213c;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            background: #2863ee;
+            color: white;
+            padding: 9px;
+            border-radius: 7px;
+            margin-right: 7px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #23314a;
+            font-size: 13px;
+            padding: 10px 15px;
+            border-radius: 25px;
+        }
+
+        .nav-links .signup,
+        .nav-links .logout-btn {
+            background: #2863ee;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 10px 17px;
+            border-radius: 25px;
+        }
+
+        /* PROFILE NAVIGATION */
+        .profile-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #23314a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .profile-nav-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #dbeafe;
+            color: #2563eb;
+            border: 2px solid #e2e8f0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .profile-nav-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logout-btn:hover,
+        .signup:hover {
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 24px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            margin: 0 0 10px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            border: 1px solid #dbe3ee;
+            background: white;
+            color: #334155;
+            padding: 10px 17px;
+            border-radius: 22px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .category-btn.active {
+            background: #2863ee;
+            color: white;
+            border-color: #2863ee;
+        }
+
+        .search-box input {
+            width: 260px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dbe3ee;
+            border-radius: 25px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .lost-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .lost-card {
+            background: white;
+            border: 1px solid #e3eaf3;
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .lost-card-image {
+            height: 210px;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .lost-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lost-card-details {
+            padding: 18px;
+        }
+
+        .lost-category {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2863ee;
+            padding: 6px 11px;
+            border-radius: 15px;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .lost-card-details h3 {
+            margin: 0 0 13px;
+            font-size: 18px;
+        }
+
+        .lost-card-details p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 9px 0;
+            line-height: 1.5;
+        }
+
+        .lost-card-footer {
+            border-top: 1px solid #e9edf4;
+            padding: 13px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lost-status {
+            color: #b45309;
+            background: #fff7ed;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            border: 1px solid #dbe3ee;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .pagination button.active {
+            background: #2863ee;
+            color: white;
+            border-color: #2863ee;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            padding: 50px 20px;
+            text-align: center;
+            color: #64748b;
+            background: white;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .lost-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            main {
+                margin-top: 30px;
+                padding: 0 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .lost-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box,
+            .search-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <nav class="nav-inner">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">⌕</span>
+            Campus Lost &amp; Found
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="found-items.html">Found Items</a>
+            <a href="report-item.html">Report Lost Item</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html" class="signup">Sign Up</a>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+    <div class="page-heading">
+        <h1>Lost Items</h1>
+        <p>
+            Browse items reported lost around campus.
+            Search by item name, category, or location.
+        </p>
+    </div>
+
+    <div class="toolbar">
+
+        <div class="categories">
+
+            <button class="category-btn active" data-category="All">
+                All
+            </button>
+
+            <button class="category-btn" data-category="Electronics">
+                Electronics
+            </button>
+
+            <button class="category-btn" data-category="Accessories">
+                Accessories
+            </button>
+
+            <button class="category-btn" data-category="Bags">
+                Bags
+            </button>
+
+            <button class="category-btn" data-category="ID Card">
+                ID Cards
+            </button>
+
+            <button class="category-btn" data-category="Others">
+                Others
+            </button>
+
+        </div>
+
+        <div class="search-box">
+            <input
+                type="search"
+                id="lostSearch"
+                placeholder="Search lost items..."
+                aria-label="Search lost items"
+            >
+        </div>
+
+    </div>
+
+    <section class="lost-grid" id="lostGrid">
+        <p class="empty-message">Loading lost items...</p>
+    </section>
+
+    <div class="pagination" id="pagination"></div>
+
+</main>
+
+<script>
+    const API_URL = "http://localhost:3000";
+
+    let items = [];
+    let selectedCategory = "All";
+    let currentPage = 1;
+
+    const pageSize = 6;
+
+    const grid = document.getElementById("lostGrid");
+    const pagination = document.getElementById("pagination");
+    const searchInput = document.getElementById("lostSearch");
+    const categoryButtons = document.querySelectorAll(".category-btn");
+
+
+    // =====================================
+    // IMAGE URL HANDLER
+    // =====================================
+
+    function resolveImageUrl(imageUrl) {
+
+        if (!imageUrl) return "";
+
+        let url;
+
+        if (/^https?:\/\//i.test(imageUrl)) {
+
+            url = imageUrl;
+
+        } else if (imageUrl.startsWith("/")) {
+
+            url = API_URL + imageUrl;
+
+        } else {
+
+            url = API_URL + "/uploads/" +
+                encodeURIComponent(imageUrl);
+
+        }
+
+        return url + (url.includes("?") ? "&" : "?") +
+            "t=" + Date.now();
+
+    }
+
+
+    // =====================================
+    // DYNAMIC NAVIGATION
+    // =====================================
+
+    async function updateNavigation() {
+
+        const navLinks = document.getElementById("navLinks");
+
+        const token = localStorage.getItem("token");
+
+        const user = JSON.parse(
+            localStorage.getItem("user") || "null"
+        );
+
+        if (!navLinks) return;
+
+        if (token && user) {
+
+            navLinks.innerHTML = `
+                <a href="index.html">Home</a>
+                <a href="found-items.html">Found Items</a>
+                <a href="report-item.html">Report Lost Item</a>
+
+                <a href="profile.html" class="profile-nav-link">
+                    <span class="profile-nav-avatar" id="navProfileAvatar">
+                        ${user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                    </span>
+                    <span>My Profile</span>
+                </a>
+
+                <button type="button" class="logout-btn" id="logoutButton">
+                    Logout
+                </button>
+            `;
+
+            // Load latest profile photo
+            try {
+
+                const response = await fetch(API_URL + "/api/profile", {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+
+                if (response.ok) {
+
+                    const profile = await response.json();
+
+                    const avatar = document.getElementById(
+                        "navProfileAvatar"
+                    );
+
+                    if (avatar && profile.profile_image_url) {
+
+                        const image = document.createElement("img");
+
+                        image.src = resolveImageUrl(
+                            profile.profile_image_url
+                        );
+
+                        image.alt = "My profile photo";
+
+                        image.onerror = function() {
+
+                            avatar.textContent = user.name
+                                ? user.name.charAt(0).toUpperCase()
+                                : "U";
+
+                        };
+
+                        avatar.replaceChildren(image);
+
+                    } else if (avatar) {
+
+                        avatar.textContent = profile.name
+                            ? profile.name.charAt(0).toUpperCase()
+                            : (user.name
+                                ? user.name.charAt(0).toUpperCase()
+                                : "U");
+
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Could not load navbar profile photo:",
+                    error
+                );
+
+            }
+
+            // LOGOUT
+            document.getElementById("logoutButton")
+                .addEventListener("click", function() {
+
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+
+                    sessionStorage.removeItem("token");
+                    sessionStorage.removeItem("user");
+
+                    window.location.href = "index.html";
+
+                });
+
+        } else {
+
+            navLinks.innerHTML = `
+                <a href="index.html">Home</a>
+                <a href="found-items.html">Found Items</a>
+                <a href="report-item.html">Report Lost Item</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html" class="signup">Sign Up</a>
+            `;
+
+        }
+
+    }
+
+    updateNavigation();
+
+
+    // =====================================
+    // LOAD LOST ITEMS
+    // =====================================
+
+    async function loadLostItems() {
+
+        grid.textContent = "Loading lost items...";
+
+        try {
+
+            const response = await fetch(
+                API_URL + "/api/lost-items"
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to load lost items.");
+            }
+
+            items = await response.json();
+
+            if (!Array.isArray(items)) {
+                throw new Error("Invalid API response.");
+            }
+
+            renderItems();
+
+        } catch (error) {
+
+            console.error("Error loading lost items:", error);
+
+            grid.replaceChildren();
+
+            const message = document.createElement("p");
+
+            message.className = "empty-message";
+
+            message.textContent =
+                "Unable to load lost items. Please check your backend server.";
+
+            grid.appendChild(message);
+
+            pagination.replaceChildren();
+
+        }
+
+    }
+
+
+    // =====================================
+    // FORMAT DATE
+    // =====================================
+
+    function formatDate(value) {
+
+        if (!value) return "Not specified";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not specified";
+        }
+
+        return date.toLocaleDateString("en-US", {
+            timeZone: "Asia/Dhaka",
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        });
+
+    }
+
+
+    // =====================================
+    // CREATE LOST ITEM CARD
+    // =====================================
+
+    function createLostCard(item) {
+
+        const card = document.createElement("article");
+
+        card.className = "lost-card";
+
+        // IMAGE
+        const imageBox = document.createElement("div");
+
+        imageBox.className = "lost-card-image";
+
+        if (item.image) {
+
+            const img = document.createElement("img");
+
+            img.src = resolveImageUrl(item.image);
+
+            img.alt = item.item_name || "Lost item";
+
+            img.onerror = function() {
+
+                imageBox.textContent = "Image unavailable";
+
+                img.remove();
+
+            };
+
+            imageBox.appendChild(img);
+
+        } else {
+
+            imageBox.textContent = "No image uploaded";
+
+        }
+
+
+        // DETAILS
+        const details = document.createElement("div");
+
+        details.className = "lost-card-details";
+
+        const category = document.createElement("span");
+
+        category.className = "lost-category";
+
+        category.textContent = item.category || "Other";
+
+        const title = document.createElement("h3");
+
+        title.textContent = item.item_name || "Unnamed item";
+
+        const location = document.createElement("p");
+
+        location.textContent =
+            "📍 Last seen: " +
+            (item.location || "Unknown location");
+
+        const date = document.createElement("p");
+
+        date.textContent =
+            "📅 Lost: " + formatDate(item.date);
+
+        details.append(category, title, location, date);
+
+
+        // FOOTER
+        const footer = document.createElement("div");
+
+        footer.className = "lost-card-footer";
+
+        const status = document.createElement("span");
+
+        status.className = "lost-status";
+
+        status.textContent = "Lost";
+
+        footer.appendChild(status);
+
+        card.append(imageBox, details, footer);
+
+        return card;
+
+    }
+
+
+    // =====================================
+    // SEARCH AND FILTER ITEMS
+    // =====================================
+
+    function renderItems() {
+
+        const search = searchInput.value.trim().toLowerCase();
+
+        const filtered = items.filter(item => {
+
+            const categoryMatch =
+                selectedCategory === "All" ||
+                (item.category || "").toLowerCase() ===
+                selectedCategory.toLowerCase();
+
+            const searchText = [
+                item.item_name,
+                item.category,
+                item.location
+            ].join(" ").toLowerCase();
+
+            return categoryMatch && searchText.includes(search);
+
+        });
+
+
+        const totalPages = Math.ceil(
+            filtered.length / pageSize
+        );
+
+        currentPage = Math.max(
+            1,
+            Math.min(currentPage, totalPages || 1)
+        );
+
+
+        const start = (currentPage - 1) * pageSize;
+
+        const visible = filtered.slice(
+            start,
+            start + pageSize
+        );
+
+
+        grid.replaceChildren();
+
+
+        if (visible.length === 0) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "empty-message";
+
+            empty.textContent = "No lost items available.";
+
+            grid.appendChild(empty);
+
+        }
+
+
+        visible.forEach(item => {
+
+            grid.appendChild(createLostCard(item));
+
+        });
+
+
+        renderPagination(totalPages);
+
+    }
+
+
+    // =====================================
+    // PAGINATION
+    // =====================================
+
+    function renderPagination(totalPages) {
+
+        pagination.replaceChildren();
+
+        for (let page = 1; page <= totalPages; page++) {
+
+            const button = document.createElement("button");
+
+            button.textContent = page;
+
+            if (page === currentPage) {
+
+                button.classList.add("active");
+
+            }
+
+            button.addEventListener("click", () => {
+
+                currentPage = page;
+
+                renderItems();
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            });
+
+            pagination.appendChild(button);
+
+        }
+
+
+        if (currentPage < totalPages) {
+
+            const next = document.createElement("button");
+
+            next.textContent = "Next →";
+
+            next.addEventListener("click", () => {
+
+                currentPage++;
+
+                renderItems();
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            });
+
+            pagination.appendChild(next);
+
+        }
+
+    }
+
+
+    // =====================================
+    // CATEGORY FILTERS
+    // =====================================
+
+    categoryButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedCategory = button.dataset.category;
+
+            currentPage = 1;
+
+            categoryButtons.forEach(categoryButton => {
+
+                categoryButton.classList.toggle(
+                    "active",
+                    categoryButton === button
+                );
+
+            });
+
+            renderItems();
+
+        });
+
+    });
+
+
+    // =====================================
+    // SEARCH
+    // =====================================
+
+    searchInput.addEventListener("input", () => {
+
+        currentPage = 1;
+
+        renderItems();
+
+    });
+
+
+    // =====================================
+    // INITIAL LOAD
+    // =====================================
+
+    loadLostItems();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Campus Lost & Found</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #f4f7fb;
+            color: #172b3a;
+        }
+
+        .profile-wrapper {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 22px 50px;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+        .page-heading h1 { font-size: 30px; margin-bottom: 7px; }
+        .page-heading p { color: #64748b; }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+            margin-bottom: 25px;
+        }
+
+        .photo-area { text-align: center; flex-shrink: 0; }
+
+        .profile-avatar, .avatar-placeholder {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            border: 5px solid #e8efff;
+        }
+
+        .profile-avatar { object-fit: cover; display: block; }
+
+        .avatar-placeholder {
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .photo-actions { margin-top: 12px; }
+
+        .photo-actions button {
+            display: block;
+            width: 125px;
+            margin: 6px auto;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .photo-actions .remove-photo {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .profile-main-info { flex: 1; min-width: 0; }
+        .profile-main-info h2 { font-size: 25px; margin-bottom: 7px; }
+        .profile-main-info p { color: #64748b; margin-bottom: 8px; overflow-wrap: anywhere; }
+
+        .role-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .profile-header-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary { background: #2563eb; color: white; }
+        .btn-secondary { background: #e2e8f0; color: #334155; }
+        .btn-danger { background: #dc2626; color: white; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+            border: 1px solid #edf0f5;
+        }
+
+        .stat-label { color: #64748b; font-size: 13px; margin-bottom: 12px; }
+        .stat-card h3 { font-size: 30px; }
+        .stat-icon { font-size: 23px; margin-bottom: 10px; }
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 { font-size: 20px; }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .account-field {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 9px;
+            border: 1px solid #edf0f5;
+            min-width: 0;
+        }
+
+        .account-field label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .account-field span {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .edit-form {
+            display: none;
+            margin-top: 20px;
+            padding: 22px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group { min-width: 0; }
+        .form-group.full-width { grid-column: 1 / -1; }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* CHANGE PASSWORD */
+        .password-form {
+            display: none;
+            margin-top: 20px;
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+        }
+
+        .password-field {
+            max-width: 520px;
+            margin-bottom: 15px;
+        }
+
+        .password-input-wrap {
+            display: flex;
+            gap: 8px;
+        }
+
+        .password-input-wrap input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .password-toggle {
+            padding: 0 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        /* ITEM MANAGEMENT */
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .item-actions button {
+            padding: 8px 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .item-edit-btn { background: #dbeafe; color: #1d4ed8; }
+        .item-delete-btn { background: #fee2e2; color: #b91c1c; }
+
+        .item-edit-form {
+            display: none;
+            margin-top: 22px;
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .item-edit-form h3 { margin-bottom: 16px; }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .tab-button {
+            border: 1px solid #dbe2ea;
+            background: #f8fafc;
+            color: #475569;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tab-button.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .item-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 17px;
+            background: white;
+            min-width: 0;
+        }
+
+        .item-card h3 { font-size: 16px; margin-bottom: 12px; }
+        .item-card p { font-size: 13px; color: #64748b; margin: 8px 0; overflow-wrap: anywhere; }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .status-approved { background: #dcfce7; color: #15803d; }
+        .status-pending { background: #fef3c7; color: #b45309; }
+        .status-rejected { background: #fee2e2; color: #dc2626; }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748b;
+            background: #f8fafc;
+            border-radius: 10px;
+            grid-column: 1 / -1;
+        }
+
+        .message { margin-top: 12px; font-size: 13px; font-weight: 600; }
+        .loading { text-align: center; padding: 50px; color: #64748b; }
+        .hidden-input { display: none; }
+
+        @media (max-width: 850px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .items-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .profile-header { flex-direction: column; text-align: center; }
+            .profile-header-actions { width: 100%; }
+            .stats-grid { gap: 10px; }
+            .stat-card { padding: 15px; }
+            .account-grid, .items-grid, .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: auto; }
+            .content-card { padding: 17px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-wrapper">
+
+    <div class="page-heading">
+        <h1>My Profile</h1>
+        <p>Manage your account and track your campus activity.</p>
+    </div>
+
+    <div id="loading" class="loading">Loading your profile...</div>
+
+    <div id="profileContent" style="display:none;">
+
+        <!-- PROFILE HEADER -->
+        <section class="profile-header">
+
+            <div class="photo-area">
+                <div id="avatarContainer">
+                    <div class="avatar-placeholder" id="avatarInitial">U</div>
+                </div>
+
+                <div class="photo-actions">
+                    <button type="button" onclick="choosePhoto()">📷 Change Photo</button>
+                    <button type="button" class="remove-photo"
+                            id="removePhotoButton"
+                            onclick="removePhoto()"
+                            style="display:none;">
+                        Remove Photo
+                    </button>
+
+                    <input type="file" id="photoInput" class="hidden-input"
+                           accept="image/png,image/jpeg,image/webp">
+                </div>
+            </div>
+
+            <div class="profile-main-info">
+                <h2 id="headerName">Loading...</h2>
+                <p id="headerEmail">Loading...</p>
+                <span class="role-badge" id="headerRole">User</span>
+                <p id="memberSince" style="margin-top:12px;"></p>
+            </div>
+
+            <div class="profile-header-actions">
+                <button class="btn btn-primary" onclick="showEditForm()">Edit Profile</button>
+                <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🔍</div>
+                <p class="stat-label">My Lost Items</p>
+                <h3 id="lostCount">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <p class="stat-label">My Found Items</p>
+                <h3 id="foundCount">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🤝</div>
+                <p class="stat-label">My Claims</p>
+                <h3 id="claimsCount">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <p class="stat-label">Pending Reports</p>
+                <h3 id="pendingCount">0</h3>
+            </div>
+        </section>
+
+        <!-- ACCOUNT INFORMATION -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h2>Account Information</h2>
+                <button class="btn btn-primary" onclick="showEditForm()">
+                    Edit Information
+                </button>
+            </div>
+
+            <div class="account-grid">
+                <div class="account-field">
+                    <label>Full Name</label>
+                    <span id="userName">-</span>
+                </div>
+
+                <div class="account-field">
+                    <label>Email Address</label>
+                    <span id="userEmail">-</span>
+                </div>
+
+                <div class="account-field">
+                    <label>Phone Number</label>
+                    <span id="userPhone">Not added</span>
+                </div>
+
+                <div class="account-field">
+                    <label>Department</label>
+                    <span id="userDepartment">Not added</span>
+                </div>
+
+                <div class="account-field">
+                    <label>Student ID</label>
+                    <span id="userStudentId">Not added</span>
+                </div>
+
+                <div class="account-field">
+                    <label>Account Role</label>
+                    <span id="userRole">-</span>
+                </div>
+
+                <div class="account-field">
+                    <label>Member Since</label>
+                    <span id="createdAt">-</span>
+                </div>
+
+                <div class="account-field">
+                    <label>About Me</label>
+                    <span id="userBio">Not added</span>
+                </div>
+            </div>
+
+            <!-- EDIT PROFILE FORM -->
+            <form class="edit-form" id="editProfileForm">
+
+                <h3>Edit Personal Information</h3>
+                <p style="color:#64748b;font-size:13px;margin:8px 0 20px;">
+                    All fields except your name are optional.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="editName">Full Name *</label>
+                        <input type="text" id="editName"
+                               minlength="2" maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPhone">Phone Number</label>
+                        <input type="tel" id="editPhone"
+                               maxlength="20" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDepartment">Department</label>
+                        <input type="text" id="editDepartment"
+                               maxlength="100" placeholder="e.g. Computer Science">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editStudentId">Student ID</label>
+                        <input type="text" id="editStudentId"
+                               maxlength="50" placeholder="Enter student ID">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="editBio">Short Bio</label>
+                        <textarea id="editBio" maxlength="1000"
+                                  placeholder="Tell us a little about yourself..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary"
+                            onclick="hideEditForm()">Cancel</button>
+                </div>
+
+                <p id="editMessage" class="message"></p>
+            </form>
+
+        </section>
+
+        <!-- CHANGE PASSWORD -->
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Security</h2>
+                    <p style="color:#64748b;font-size:13px;margin-top:6px;">
+                        Keep your account secure by updating your password.
+                    </p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="showPasswordForm()">
+                    Change Password
+                </button>
+            </div>
+
+            <form class="password-form" id="changePasswordForm">
+                <h3 style="margin-bottom:18px;">Update Your Password</h3>
+
+                <div class="password-field">
+                    <label for="currentPassword">Current Password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="currentPassword"
+                               autocomplete="current-password" required>
+                        <button type="button" class="password-toggle"
+                                onclick="togglePassword('currentPassword', this)">Show</button>
+                    </div>
+                </div>
+
+                <div class="password-field">
+                    <label for="newPassword">New Password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="newPassword"
+                               minlength="8" maxlength="72"
+                               autocomplete="new-password" required>
+                        <button type="button" class="password-toggle"
+                                onclick="togglePassword('newPassword', this)">Show</button>
+                    </div>
+                    <small style="display:block;color:#64748b;margin-top:6px;">
+                        Use at least 8 characters.
+                    </small>
+                </div>
+
+                <div class="password-field">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="confirmPassword"
+                               minlength="8" maxlength="72"
+                               autocomplete="new-password" required>
+                        <button type="button" class="password-toggle"
+                                onclick="togglePassword('confirmPassword', this)">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="changePasswordButton">
+                        Update Password
+                    </button>
+                    <button type="button" class="btn btn-secondary"
+                            onclick="hidePasswordForm()">Cancel</button>
+                </div>
+
+                <p id="passwordMessage" class="message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- EDIT LOST / FOUND ITEM -->
+        <section class="content-card item-edit-form" id="itemEditSection">
+            <div class="section-heading">
+                <h2 id="itemEditHeading">Edit Item</h2>
+                <button type="button" class="btn btn-secondary"
+                        onclick="closeItemEditForm()">Close</button>
+            </div>
+
+            <form id="itemEditForm">
+                <input type="hidden" id="editItemId">
+                <input type="hidden" id="editItemType">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editItemName">Item Name *</label>
+                        <input type="text" id="editItemName" maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editItemCategory">Category *</label>
+                        <input type="text" id="editItemCategory" maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editItemLocation">Location *</label>
+                        <input type="text" id="editItemLocation" maxlength="255" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editItemDate">Date *</label>
+                        <input type="date" id="editItemDate" required>
+                    </div>
+
+                    <div class="form-group full-width" id="lostExtraFields">
+                        <label for="editItemDescription">Description</label>
+                        <textarea id="editItemDescription" maxlength="2000"></textarea>
+                    </div>
+
+                    <div class="form-group" id="lostContactEmailField">
+                        <label for="editItemContactEmail">Contact Email</label>
+                        <input type="email" id="editItemContactEmail" maxlength="255">
+                    </div>
+
+                    <div class="form-group" id="lostContactPhoneField">
+                        <label for="editItemContactPhone">Contact Phone</label>
+                        <input type="tel" id="editItemContactPhone" maxlength="20">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="saveItemButton">
+                        Save Item Changes
+                    </button>
+                    <button type="button" class="btn btn-secondary"
+                            onclick="closeItemEditForm()">Cancel</button>
+                </div>
+
+                <p id="itemEditMessage" class="message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- MY ACTIVITY -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h2>My Activity</h2>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-button active"
+                        onclick="showTab('lostTab', this)">Lost Items</button>
+
+                <button class="tab-button"
+                        onclick="showTab('foundTab', this)">Found Items</button>
+
+                <button class="tab-button"
+                        onclick="showTab('claimsTab', this)">My Claims</button>
+            </div>
+
+            <div id="lostTab" class="tab-content active">
+                <div class="items-grid" id="lostItems">
+                    <div class="empty-state">Loading lost items...</div>
+                </div>
+            </div>
+
+            <div id="foundTab" class="tab-content">
+                <div class="items-grid" id="foundItems">
+                    <div class="empty-state">Loading found items...</div>
+                </div>
+            </div>
+
+            <div id="claimsTab" class="tab-content">
+                <div class="items-grid" id="myClaims">
+                    <div class="empty-state">Loading claims...</div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
+<script>
+    const API = "http://localhost:3000/api";
+    const SERVER = "http://localhost:3000";
+    const token = localStorage.getItem("token");
+
+    let currentUser = null;
+    let lostItemsData = [];
+    let foundItemsData = [];
+    let claimsData = [];
+
+    if (!token) {
+        window.location.href = "login.html";
+    }
+
+    function authHeaders() {
+        return { "Authorization": "Bearer " + token };
+    }
+
+    async function fetchData(endpoint) {
+        const response = await fetch(API + endpoint, {
+            headers: authHeaders()
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            logout();
+            throw new Error("Your session has expired.");
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Request failed.");
+        }
+
+        return data;
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    // SUPPORT CLOUDINARY AND LEGACY LOCAL IMAGE URLS
+    function resolveImageUrl(imageUrl) {
+        if (!imageUrl) return "";
+
+        const url = /^https?:\/\//i.test(imageUrl)
+            ? imageUrl
+            : SERVER + imageUrl;
+
+        return url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+    }
+
+    // LOAD PROFILE
+    async function loadProfile() {
+        try {
+            currentUser = await fetchData("/profile");
+
+            displayProfile(currentUser);
+
+            document.getElementById("profileContent").style.display = "block";
+            document.getElementById("loading").style.display = "none";
+
+            await Promise.all([
+                loadItems("/profile/lost-items", "lostItems", "lost"),
+                loadItems("/profile/found-items", "foundItems", "found"),
+                loadClaims()
+            ]);
+
+            updateStatistics();
+
+        } catch (error) {
+            document.getElementById("loading").textContent = error.message;
+            console.error("Profile loading error:", error);
+        }
+    }
+
+    function displayProfile(user) {
+        document.getElementById("userName").textContent = user.name || "-";
+        document.getElementById("userEmail").textContent = user.email || "-";
+        document.getElementById("userPhone").textContent = user.phone || "Not added";
+        document.getElementById("userDepartment").textContent = user.department || "Not added";
+        document.getElementById("userStudentId").textContent = user.student_id || "Not added";
+        document.getElementById("userRole").textContent = user.role || "user";
+        document.getElementById("userBio").textContent = user.bio || "Not added";
+
+        document.getElementById("headerName").textContent = user.name || "User";
+        document.getElementById("headerEmail").textContent = user.email || "";
+        document.getElementById("headerRole").textContent = user.role || "user";
+
+        const dateText = user.created_at
+            ? new Date(user.created_at).toLocaleDateString()
+            : "-";
+
+        document.getElementById("createdAt").textContent = dateText;
+        document.getElementById("memberSince").textContent = "Member since " + dateText;
+
+        document.getElementById("editName").value = user.name || "";
+        document.getElementById("editPhone").value = user.phone || "";
+        document.getElementById("editDepartment").value = user.department || "";
+        document.getElementById("editStudentId").value = user.student_id || "";
+        document.getElementById("editBio").value = user.bio || "";
+
+        updateAvatar(user.profile_image_url);
+    }
+
+    // PROFILE PHOTO
+    function updateAvatar(imageUrl) {
+        const container = document.getElementById("avatarContainer");
+        const removeButton = document.getElementById("removePhotoButton");
+
+        if (imageUrl) {
+            const image = document.createElement("img");
+            image.src = resolveImageUrl(imageUrl);
+            image.alt = "Profile photo";
+            image.className = "profile-avatar";
+
+            image.onerror = showInitialAvatar;
+            container.replaceChildren(image);
+            removeButton.style.display = "block";
+        } else {
+            showInitialAvatar();
+        }
+    }
+
+    function showInitialAvatar() {
+        const initial = document.createElement("div");
+        initial.className = "avatar-placeholder";
+        initial.textContent = currentUser?.name
+            ? currentUser.name.charAt(0).toUpperCase()
+            : "U";
+
+        document.getElementById("avatarContainer").replaceChildren(initial);
+        document.getElementById("removePhotoButton").style.display = "none";
+    }
+
+    function choosePhoto() {
+        document.getElementById("photoInput").click();
+    }
+
+    document.getElementById("photoInput").addEventListener("change", async function() {
+        const file = this.files[0];
+        if (!file) return;
+
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please select a JPG, PNG or WEBP image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Image size must be less than 5 MB.");
+            this.value = "";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("profileImage", file);
+
+        try {
+            const response = await fetch(API + "/profile/photo", {
+                method: "POST",
+                headers: authHeaders(),
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Photo upload failed.");
+            }
+
+            currentUser.profile_image_url = data.profile_image_url;
+            updateAvatar(data.profile_image_url);
+            alert("Profile photo updated successfully!");
+
+        } catch (error) {
+            alert(error.message);
+        }
+
+        this.value = "";
+    });
+
+    async function removePhoto() {
+        if (!confirm("Are you sure you want to remove your profile photo?")) return;
+
+        try {
+            const response = await fetch(API + "/profile/photo", {
+                method: "DELETE",
+                headers: authHeaders()
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Could not remove photo.");
+            }
+
+            currentUser.profile_image_url = null;
+            updateAvatar(null);
+            alert("Profile photo removed successfully!");
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    // LOST AND FOUND ITEMS
+    async function loadItems(endpoint, containerId, type) {
+        const container = document.getElementById(containerId);
+
+        try {
+            const data = await fetchData(endpoint);
+            const items = Array.isArray(data) ? data : data.items || [];
+
+            if (type === "lost") lostItemsData = items;
+            else foundItemsData = items;
+
+            renderItems(items, containerId, type);
+
+        } catch (error) {
+            container.innerHTML = `<div class="empty-state">Unable to load ${type} items.</div>`;
+            console.error(error);
+        }
+    }
+
+    function renderItems(items, containerId, type) {
+        const container = document.getElementById(containerId);
+
+        // Hide claimed items only from the Found Items tab.
+        // Lost Items and My Claims remain unchanged.
+        const visibleItems = type === "found"
+            ? items.filter(item =>
+                String(item.claim_status || "").toLowerCase() !== "claimed" &&
+                item.claimed !== true
+            )
+            : items;
+
+        if (!visibleItems.length) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>No ${type} items available</h3>
+                    <p>Your submitted ${type} items will appear here.</p>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = visibleItems.map(item => {
+            const approval = String(item.approval_status || "approved").toLowerCase();
+
+            const statusClass = approval === "approved"
+                ? "status-approved"
+                : approval === "rejected"
+                    ? "status-rejected"
+                    : "status-pending";
+
+            const itemId = Number(item.id);
+
+            return `
+                <div class="item-card">
+                    <h3>${escapeHTML(item.item_name || "Unnamed item")}</h3>
+                    <p><strong>Category:</strong> ${escapeHTML(item.category || "-")}</p>
+                    <p><strong>Location:</strong> ${escapeHTML(item.location || "-")}</p>
+                    <p><strong>Date:</strong> ${escapeHTML(item.date || "-")}</p>
+                    <p><strong>Item Status:</strong> ${escapeHTML(item.status || "-")}</p>
+                    <p><strong>Approval:</strong>
+                        <span class="status ${statusClass}">${escapeHTML(approval)}</span>
+                    </p>
+                    <div class="item-actions">
+                        <button type="button" class="item-edit-btn"
+                                data-action="edit" data-item-type="${type}"
+                                data-item-id="${itemId}">Edit</button>
+                        <button type="button" class="item-delete-btn"
+                                data-action="delete" data-item-type="${type}"
+                                data-item-id="${itemId}">Delete</button>
+                    </div>
+                </div>`;
+        }).join("");
+    }
+
+    // ITEM EDIT / DELETE BUTTONS
+    document.getElementById("lostItems").addEventListener("click", handleItemAction);
+    document.getElementById("foundItems").addEventListener("click", handleItemAction);
+
+    function handleItemAction(event) {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+
+        const itemId = Number(button.dataset.itemId);
+        const type = button.dataset.itemType;
+        const action = button.dataset.action;
+
+        if (!Number.isInteger(itemId) || itemId <= 0) return;
+
+        if (action === "edit") {
+            openItemEditForm(itemId, type);
+        } else if (action === "delete") {
+            deleteItem(itemId, type);
+        }
+    }
+
+    function openItemEditForm(itemId, type) {
+        const items = type === "lost" ? lostItemsData : foundItemsData;
+        const item = items.find(entry => Number(entry.id) === itemId);
+
+        if (!item) {
+            alert("Item could not be found. Please refresh the page.");
+            return;
+        }
+
+        document.getElementById("itemEditHeading").textContent =
+            type === "lost" ? "Edit Lost Item" : "Edit Found Item";
+
+        document.getElementById("editItemId").value = itemId;
+        document.getElementById("editItemType").value = type;
+        document.getElementById("editItemName").value = item.item_name || "";
+        document.getElementById("editItemCategory").value = item.category || "";
+        document.getElementById("editItemLocation").value = item.location || "";
+        document.getElementById("editItemDate").value =
+            item.date ? String(item.date).slice(0, 10) : "";
+
+        const isLost = type === "lost";
+        document.getElementById("lostExtraFields").style.display = isLost ? "block" : "none";
+        document.getElementById("lostContactEmailField").style.display = isLost ? "block" : "none";
+        document.getElementById("lostContactPhoneField").style.display = isLost ? "block" : "none";
+
+        document.getElementById("editItemDescription").value = item.description || "";
+        document.getElementById("editItemContactEmail").value = item.contact_email || "";
+        document.getElementById("editItemContactPhone").value = item.contact_phone || "";
+
+        document.getElementById("itemEditMessage").textContent = "";
+        document.getElementById("itemEditMessage").style.color = "#dc2626";
+
+        const section = document.getElementById("itemEditSection");
+        section.style.display = "block";
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeItemEditForm() {
+        document.getElementById("itemEditForm").reset();
+        document.getElementById("itemEditSection").style.display = "none";
+        document.getElementById("itemEditMessage").textContent = "";
+    }
+
+    document.getElementById("itemEditForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const itemId = Number(document.getElementById("editItemId").value);
+        const type = document.getElementById("editItemType").value;
+        const message = document.getElementById("itemEditMessage");
+        const saveButton = document.getElementById("saveItemButton");
+
+        const itemData = {
+            itemName: document.getElementById("editItemName").value.trim(),
+            category: document.getElementById("editItemCategory").value.trim(),
+            location: document.getElementById("editItemLocation").value.trim(),
+            date: document.getElementById("editItemDate").value
+        };
+
+        if (type === "lost") {
+            itemData.description = document.getElementById("editItemDescription").value.trim();
+            itemData.contactEmail = document.getElementById("editItemContactEmail").value.trim();
+            itemData.contactPhone = document.getElementById("editItemContactPhone").value.trim();
+        }
+
+        if (!itemData.itemName || !itemData.category || !itemData.location || !itemData.date) {
+            message.style.color = "#dc2626";
+            message.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        try {
+            const endpoint = type === "lost" ? "/lost-items/" : "/found-items/";
+
+            const response = await fetch(API + endpoint + itemId, {
+                method: "PUT",
+                headers: {
+                    ...authHeaders(),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(itemData)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Could not update item.");
+            }
+
+            message.style.color = "#15803d";
+            message.textContent = data.message || "Item updated successfully!";
+
+            await loadItems(
+                type === "lost" ? "/profile/lost-items" : "/profile/found-items",
+                type === "lost" ? "lostItems" : "foundItems",
+                type
+            );
+
+            updateStatistics();
+            setTimeout(closeItemEditForm, 900);
+
+        } catch (error) {
+            message.style.color = "#dc2626";
+            message.textContent = error.message;
+        } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Item Changes";
+        }
+    });
+
+    async function deleteItem(itemId, type) {
+        const isFound = type === "found";
+        const confirmation = isFound
+            ? "Delete this found item? Any claims associated with this item will also be deleted. This cannot be undone."
+            : "Delete this lost item? This cannot be undone.";
+
+        if (!confirm(confirmation)) return;
+
+        try {
+            const endpoint = type === "lost" ? "/lost-items/" : "/found-items/";
+
+            const response = await fetch(API + endpoint + itemId, {
+                method: "DELETE",
+                headers: authHeaders()
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Could not delete item.");
+            }
+
+            alert(data.message || "Item deleted successfully!");
+
+            await loadItems(
+                type === "lost" ? "/profile/lost-items" : "/profile/found-items",
+                type === "lost" ? "lostItems" : "foundItems",
+                type
+            );
+
+            updateStatistics();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    // CLAIMS
+    async function loadClaims() {
+        const container = document.getElementById("myClaims");
+
+        try {
+            const data = await fetchData("/profile/claims");
+            claimsData = Array.isArray(data) ? data : data.claims || [];
+
+            if (!claimsData.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No claims yet</h3>
+                        <p>Your submitted claims will appear here.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = claimsData.map(claim => {
+                const status = String(claim.status || "pending").toLowerCase();
+
+                const statusClass = status === "approved"
+                    ? "status-approved"
+                    : status === "rejected"
+                        ? "status-rejected"
+                        : "status-pending";
+
+                return `
+                    <div class="item-card">
+                        <h3>${escapeHTML(claim.item_name || "Claimed item")}</h3>
+                        <p><strong>Category:</strong> ${escapeHTML(claim.category || "-")}</p>
+                        <p><strong>Location:</strong> ${escapeHTML(claim.location || "-")}</p>
+                        <p><strong>Message:</strong> ${escapeHTML(claim.message || "-")}</p>
+                        <p><strong>Claim Status:</strong>
+                            <span class="status ${statusClass}">${escapeHTML(status)}</span>
+                        </p>
+                    </div>`;
+            }).join("");
+
+        } catch (error) {
+            container.innerHTML = `<div class="empty-state">Unable to load your claims.</div>`;
+            console.error(error);
+        }
+    }
+
+    // STATISTICS
+    function updateStatistics() {
+        document.getElementById("lostCount").textContent = lostItemsData.length;
+        document.getElementById("foundCount").textContent = foundItemsData.length;
+        document.getElementById("claimsCount").textContent = claimsData.length;
+
+        const pendingLost = lostItemsData.filter(item =>
+            String(item.approval_status || "").toLowerCase() === "pending"
+        ).length;
+
+        const pendingFound = foundItemsData.filter(item =>
+            String(item.approval_status || "").toLowerCase() === "pending"
+        ).length;
+
+        document.getElementById("pendingCount").textContent =
+            pendingLost + pendingFound;
+    }
+
+    // EDIT PROFILE
+    function showEditForm() {
+        document.getElementById("editProfileForm").style.display = "block";
+        document.getElementById("editMessage").textContent = "";
+        document.getElementById("editName").focus();
+    }
+
+    function hideEditForm() {
+        document.getElementById("editProfileForm").style.display = "none";
+    }
+
+    document.getElementById("editProfileForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const profile = {
+            name: document.getElementById("editName").value.trim(),
+            phone: document.getElementById("editPhone").value.trim(),
+            department: document.getElementById("editDepartment").value.trim(),
+            student_id: document.getElementById("editStudentId").value.trim(),
+            bio: document.getElementById("editBio").value.trim()
+        };
+
+        const message = document.getElementById("editMessage");
+
+        if (profile.name.length < 2 || profile.name.length > 100) {
+            message.style.color = "#dc2626";
+            message.textContent = "Name must contain between 2 and 100 characters.";
+            return;
+        }
+
+        try {
+            const response = await fetch(API + "/profile", {
+                method: "PUT",
+                headers: {
+                    ...authHeaders(),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(profile)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Profile update failed.");
+            }
+
+            currentUser = { ...currentUser, ...profile };
+            displayProfile(currentUser);
+
+            const savedUser = JSON.parse(localStorage.getItem("user") || "{}");
+            savedUser.name = profile.name;
+            localStorage.setItem("user", JSON.stringify(savedUser));
+
+            message.style.color = "#15803d";
+            message.textContent = "Profile updated successfully!";
+
+            setTimeout(hideEditForm, 1000);
+
+        } catch (error) {
+            message.style.color = "#dc2626";
+            message.textContent = error.message;
+        }
+    });
+
+    // CHANGE PASSWORD
+    function showPasswordForm() {
+        const form = document.getElementById("changePasswordForm");
+        form.style.display = "block";
+        document.getElementById("passwordMessage").textContent = "";
+        document.getElementById("currentPassword").focus();
+    }
+
+    function hidePasswordForm() {
+        const form = document.getElementById("changePasswordForm");
+        form.reset();
+        form.style.display = "none";
+        document.getElementById("passwordMessage").textContent = "";
+
+        document.querySelectorAll(".password-toggle").forEach(button => {
+            button.textContent = "Show";
+        });
+
+        ["currentPassword", "newPassword", "confirmPassword"].forEach(id => {
+            document.getElementById(id).type = "password";
+        });
+    }
+
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        button.textContent = showing ? "Show" : "Hide";
+    }
+
+    document.getElementById("changePasswordForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const currentPassword = document.getElementById("currentPassword").value;
+        const newPassword = document.getElementById("newPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const message = document.getElementById("passwordMessage");
+        const submitButton = document.getElementById("changePasswordButton");
+
+        message.style.color = "#dc2626";
+
+        if (newPassword.length < 8) {
+            message.textContent = "New password must be at least 8 characters long.";
+            return;
+        }
+
+        if (newPassword.length > 72) {
+            message.textContent = "New password cannot exceed 72 characters.";
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            message.textContent = "New password and confirmation do not match.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Updating...";
+
+        try {
+            const response = await fetch(API + "/profile/change-password", {
+                method: "PUT",
+                headers: {
+                    ...authHeaders(),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    currentPassword,
+                    newPassword,
+                    confirmPassword
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Could not change your password.");
+            }
+
+            message.style.color = "#15803d";
+            message.textContent = data.message || "Password changed successfully!";
+            this.reset();
+
+            setTimeout(hidePasswordForm, 1800);
+
+        } catch (error) {
+            message.style.color = "#dc2626";
+            message.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Update Password";
+        }
+    });
+
+    // ACTIVITY TABS
+    function showTab(tabId, button) {
+        document.querySelectorAll(".tab-content").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab-button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        document.getElementById(tabId).classList.add("active");
+        button.classList.add("active");
+    }
+
+    // LOGOUT
+    function logout() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("user");
+        window.location.href = "login.html";
+    }
+
+    // START
+    loadProfile();
+</script>
+
+</body>
+</html>

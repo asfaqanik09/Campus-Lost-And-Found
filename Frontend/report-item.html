@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Lost Item - Campus Lost & Found</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f9fc;
+            color: #17233c;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            font-weight: bold;
+            color: #10213c;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            background: #2863ee;
+            color: white;
+            padding: 9px;
+            border-radius: 7px;
+            margin-right: 7px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            color: #23314a;
+        }
+
+        .nav-links a:hover {
+            background: #f0f4ff;
+        }
+
+        .nav-links .signup,
+        .nav-links .logout {
+            background: #2863ee;
+            color: white;
+        }
+
+        .nav-links .signup:hover,
+        .nav-links .logout:hover {
+            background: #174ed0;
+        }
+
+        /* PROFILE NAVIGATION */
+
+        .profile-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #23314a;
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .profile-nav-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #dbeafe;
+            color: #2563eb;
+            border: 2px solid #e2e8f0;
+            font-size: 14px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .profile-nav-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #64748b;
+            font-size: 14px;
+            max-width: 720px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e3eaf3;
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        h3 {
+            font-size: 17px;
+            margin: 0 0 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe3ee;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            background: white;
+        }
+
+        textarea {
+            height: 115px;
+            resize: vertical;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #8491a5;
+            margin-top: 7px;
+        }
+
+        .upload-box {
+            border: 2px dashed #82a6ff;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            background: #fafcff;
+        }
+
+        .upload-box input {
+            border: none;
+            padding: 10px;
+        }
+
+        #preview {
+            display: none;
+            width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e9edf4;
+            margin: 28px 0;
+        }
+
+        .section-note {
+            color: #7b879a;
+            font-size: 12px;
+            margin: -16px 0 24px;
+        }
+
+        .submit-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn {
+            background: #2863ee;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 26px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .submit-row p {
+            font-size: 12px;
+            color: #7b879a;
+        }
+
+        #message {
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-card {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a class="logo" href="index.html">
+            <span class="logo-icon">⌕</span>
+            Campus Lost &amp; Found
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="login.html">Login</a>
+            <a class="signup" href="signup.html">Sign Up</a>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+    <h1>Report a Lost Item</h1>
+
+    <p class="intro">
+        Let the campus safety network assist you. Provide precise details,
+        upload an image if available, and we will automatically scan
+        matches from items turned in across campus.
+    </p>
+
+    <div class="form-card">
+
+        <form id="lostForm">
+
+            <h3>Item Specifications</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>
+                        Item Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        id="itemName"
+                        placeholder="e.g. Mini"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Category <span class="required">*</span>
+                    </label>
+
+                    <select id="category" required>
+                        <option value="">Select item category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Bags">Bags</option>
+                        <option value="ID Card">ID Cards</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Detailed Description <span class="required">*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Describe your lost item, including its color, size and identifying details."
+                    required
+                ></textarea>
+
+                <p class="hint">
+                    Avoid sharing passwords, PIN codes, or highly sensitive details.
+                </p>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Last Seen Location <span class="required">*</span>
+                    </label>
+
+                    <input
+                        id="location"
+                        placeholder="e.g. Library 2nd floor, CSE Lab 302"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Date Lost <span class="required">*</span>
+                    </label>
+
+                    <input type="date" id="date" required>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Upload Photo</label>
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        id="image"
+                        accept="image/png,image/jpeg,image/webp"
+                    >
+
+                    <img id="preview" alt="Selected item preview">
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h3>Contact &amp; Claim Channel</h3>
+
+            <p class="section-note">
+                How matching claim updates or campus safety officers should reach you.
+            </p>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Contact Email <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Contact Phone</label>
+
+                    <input
+                        type="tel"
+                        id="contactPhone"
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="submit-row">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    id="submitBtn"
+                >
+                    Submit Lost Report
+                </button>
+
+                <p>
+                    By submitting, you agree to list this description
+                    within the community scan registry.
+                </p>
+
+            </div>
+
+            <div id="message" role="status" aria-live="polite"></div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script>
+
+    const API_URL = "http://localhost:3000";
+
+
+    // ==========================================
+    // IMAGE URL HANDLER
+    // ==========================================
+
+    function resolveImageUrl(imageUrl) {
+
+        if (!imageUrl) return "";
+
+        if (/^https?:\/\//i.test(imageUrl)) {
+            return imageUrl;
+        }
+
+        if (imageUrl.startsWith("/")) {
+            return API_URL + imageUrl;
+        }
+
+        return API_URL + "/uploads/" +
+            encodeURIComponent(imageUrl);
+
+    }
+
+
+    // ==========================================
+    // NAVIGATION: LOGIN / PROFILE / LOGOUT
+    // ==========================================
+
+    async function updateNavigation() {
+
+        const navLinks = document.getElementById("navLinks");
+
+        const token = localStorage.getItem("token");
+
+        const savedUser = localStorage.getItem("user");
+
+        if (!token || !savedUser) {
+            showLoggedOutNavigation();
+            return;
+        }
+
+        let user;
+
+        try {
+
+            user = JSON.parse(savedUser);
+
+        } catch (error) {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            showLoggedOutNavigation();
+
+            return;
+
+        }
+
+
+        // SHOW PROFILE NAVIGATION
+
+        const profilePage = user.role === "admin"
+            ? "admin.html#settings"
+            : "profile.html";
+
+        navLinks.innerHTML = `
+            <a href="found-items.html">Browse Found Items</a>
+
+            <a href="report-found-item.html">Report Found Item</a>
+
+            <a href="${profilePage}" class="profile-nav-link">
+
+                <span class="profile-nav-avatar" id="navProfileAvatar">
+                    ${user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                </span>
+
+                <span>My Profile</span>
+
+            </a>
+
+            <a href="#" class="logout" id="logoutLink">Logout</a>
+        `;
+
+        attachLogoutEvent();
+
+
+        // LOAD PROFILE PHOTO
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/api/profile`,
+                {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (response.ok) {
+
+                const result = await response.json();
+
+                const profile = result.profile || result.user || result;
+
+                const avatar = document.getElementById("navProfileAvatar");
+
+                if (avatar) {
+
+                    const imageUrl = profile.profile_image_url;
+
+                    if (imageUrl) {
+
+                        const image = document.createElement("img");
+
+                        image.src = resolveImageUrl(imageUrl);
+
+                        image.alt = "My profile photo";
+
+                        image.onerror = function() {
+
+                            avatar.textContent = profile.name
+                                ? profile.name.charAt(0).toUpperCase()
+                                : "U";
+
+                        };
+
+                        avatar.replaceChildren(image);
+
+                    } else {
+
+                        avatar.textContent = profile.name
+                            ? profile.name.charAt(0).toUpperCase()
+                            : (user.name
+                                ? user.name.charAt(0).toUpperCase()
+                                : "U");
+
+                    }
+
+                }
+
+            }
+
+        } catch (error) {
+
+            console.error("Navigation profile check:", error);
+
+        }
+
+    }
+
+
+    // ==========================================
+    // LOGGED-OUT NAVIGATION
+    // ==========================================
+
+    function showLoggedOutNavigation() {
+
+        const navLinks = document.getElementById("navLinks");
+
+        navLinks.innerHTML = `
+            <a href="login.html">Login</a>
+            <a class="signup" href="signup.html">Sign Up</a>
+        `;
+
+    }
+
+
+    // ==========================================
+    // LOGOUT
+    // ==========================================
+
+    function attachLogoutEvent() {
+
+        const logoutLink = document.getElementById("logoutLink");
+
+        if (!logoutLink) return;
+
+        logoutLink.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            sessionStorage.removeItem("token");
+            sessionStorage.removeItem("user");
+
+            window.location.href = "index.html";
+
+        });
+
+    }
+
+
+    updateNavigation();
+
+
+    // ==========================================
+    // LOST ITEM REPORT FORM
+    // ==========================================
+
+    const form = document.getElementById("lostForm");
+
+    const imageInput = document.getElementById("image");
+
+    const preview = document.getElementById("preview");
+
+    const message = document.getElementById("message");
+
+    const submitBtn = document.getElementById("submitBtn");
+
+
+    // ==========================================
+    // IMAGE PREVIEW
+    // ==========================================
+
+    imageInput.addEventListener("change", () => {
+
+        const file = imageInput.files[0];
+
+        if (file) {
+
+            preview.src = URL.createObjectURL(file);
+
+            preview.style.display = "block";
+
+        } else {
+
+            preview.removeAttribute("src");
+
+            preview.style.display = "none";
+
+        }
+
+    });
+
+
+    // ==========================================
+    // SUBMIT LOST ITEM REPORT
+    // ==========================================
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        message.textContent = "";
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+
+            message.style.color = "red";
+
+            message.textContent =
+                "Please log in before submitting a report.";
+
+            return;
+
+        }
+
+
+        const data = new FormData();
+
+        data.append(
+            "itemName",
+            document.getElementById("itemName").value
+        );
+
+        data.append(
+            "category",
+            document.getElementById("category").value
+        );
+
+        data.append(
+            "description",
+            document.getElementById("description").value
+        );
+
+        data.append(
+            "location",
+            document.getElementById("location").value
+        );
+
+        data.append(
+            "date",
+            document.getElementById("date").value
+        );
+
+        data.append(
+            "contactEmail",
+            document.getElementById("contactEmail").value
+        );
+
+        data.append(
+            "contactPhone",
+            document.getElementById("contactPhone").value
+        );
+
+
+        if (imageInput.files[0]) {
+
+            data.append("image", imageInput.files[0]);
+
+        }
+
+
+        submitBtn.disabled = true;
+
+        submitBtn.textContent = "Submitting...";
+
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/api/lost-items`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    },
+
+                    body: data
+                }
+            );
+
+
+            const result = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message || "Failed to submit report"
+                );
+
+            }
+
+
+            message.style.color = "green";
+
+            message.textContent =
+                "Lost item reported successfully!";
+
+
+            form.reset();
+
+            preview.style.display = "none";
+
+            preview.removeAttribute("src");
+
+
+        } catch (error) {
+
+            message.style.color = "red";
+
+            message.textContent = error.message;
+
+            console.error("Lost item report error:", error);
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+            submitBtn.textContent = "Submit Lost Report";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

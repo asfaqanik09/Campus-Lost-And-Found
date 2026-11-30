@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Campus Lost & Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <style>
+        /* ADMIN PROFILE */
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-avatar {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .admin-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .admin-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .view-website-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .view-website-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .admin-profile-photo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .admin-large-avatar {
+            width: 100px;
+            height: 100px;
+            min-width: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dbeafe;
+            color: #2563eb;
+            font-size: 35px;
+            font-weight: bold;
+            border: 3px solid #e2e8f0;
+        }
+
+        .admin-large-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .admin-photo-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-photo-actions button {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .admin-photo-upload {
+            background: #2563eb;
+            color: white;
+        }
+
+        .admin-photo-remove {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .admin-profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .admin-profile-field {
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            min-width: 0;
+        }
+
+        .admin-profile-field label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .admin-profile-field p {
+            color: #172b3a;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+            margin: 0;
+        }
+
+        .admin-profile-form,
+        .admin-password-form {
+            display: none;
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .admin-form-group {
+            min-width: 0;
+        }
+
+        .admin-form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .admin-form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .admin-form-group input,
+        .admin-form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font: inherit;
+            background: white;
+        }
+
+        .admin-form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .admin-form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .admin-form-actions button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .admin-save-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .admin-cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .admin-password-field {
+            max-width: 520px;
+            margin-top: 15px;
+        }
+
+        .admin-password-field input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin-top: 7px;
+        }
+
+        .admin-form-message {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .admin-hidden-input {
+            display: none;
+        }
+
+        @media (max-width: 700px) {
+            .admin-topbar-actions {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .admin-profile-grid,
+            .admin-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-form-group.full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-page">
+
+    <!-- ADMIN LAYOUT -->
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <span class="admin-brand-icon">⌕</span>
+
+                <div>
+                    <h2>Campus Lost & Found</h2>
+                    <p>Administration</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section-title">
+                MAIN MENU
+            </div>
+
+            <nav class="admin-navigation">
+
+                <button class="nav-item active" data-section="overview">
+                    <span>▦</span>
+                    Overview
+                </button>
+
+                <button class="nav-item" data-section="approvals">
+                    <span>◷</span>
+                    Pending Approvals
+                    <span class="nav-count" id="pendingCount">0</span>
+                </button>
+
+                <button class="nav-item" data-section="reports">
+                    <span>▤</span>
+                    Manage Reports
+                </button>
+
+                <button class="nav-item" data-section="users">
+                    <span>♙</span>
+                    Users
+                </button>
+
+                <button class="nav-item" data-section="claims">
+                    <span>♧</span>
+                    Claims
+                </button>
+
+                <button class="nav-item" data-section="analytics">
+                    <span>▥</span>
+                    Analytics
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button class="nav-item" data-section="settings">
+                    <span>⚙</span>
+                    Settings
+                </button>
+
+                <button class="nav-item logout-item" id="logoutButton">
+                    <span>↪</span>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p id="pageSubtitle">
+                        Welcome to your administration panel.
+                    </p>
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <a href="index.html" target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-website-btn">
+                        ↗ View Website
+                    </a>
+
+                    <div class="admin-profile">
+
+                        <div class="admin-avatar" id="adminAvatar">
+                            A
+                        </div>
+
+                        <div>
+                            <h4 id="adminName">Administrator</h4>
+                            <p>Administrator</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENT AREA -->
+            <div class="admin-content">
+
+
+                <!-- OVERVIEW SECTION -->
+                <section class="dashboard-section active" id="overview">
+
+                    <div class="welcome-banner">
+                        <div>
+                            <h2>Welcome back, <span id="welcomeName">Admin</span>!</h2>
+
+                            <p>
+                                Here's what's happening on your campus platform today.
+                            </p>
+                        </div>
+
+                        <div class="welcome-icon">✦</div>
+                    </div>
+
+
+                    <!-- STATISTICS -->
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-icon blue">♙</div>
+                            <p>Total Users</p>
+                            <h2 id="totalUsers">0</h2>
+                            <span>Registered accounts</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">↗</div>
+                            <p>New Users Today</p>
+                            <h2 id="usersToday">0</h2>
+                            <span>Today's registrations</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple">▤</div>
+                            <p>Lost Reports</p>
+                            <h2 id="totalLost">0</h2>
+                            <span>Total lost items</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon orange">⌕</div>
+                            <p>Found Reports</p>
+                            <h2 id="totalFound">0</h2>
+                            <span>Total found items</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon red">◷</div>
+                            <p>Pending Lost</p>
+                            <h2 id="pendingLost">0</h2>
+                            <span>Waiting for review</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon yellow">◷</div>
+                            <p>Pending Found</p>
+                            <h2 id="pendingFound">0</h2>
+                            <span>Waiting for review</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- USER REGISTRATION SUMMARY -->
+                    <div class="dashboard-grid">
+
+                        <div class="dashboard-panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h3>User Registration</h3>
+                                    <p>Registration activity over the last 7 days</p>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="userChart"></canvas>
+                            </div>
+
+                        </div>
+
+
+                        <!-- APPROVAL SUMMARY -->
+                        <div class="dashboard-panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Report Summary</h3>
+                                    <p>Current report approval status</p>
+                                </div>
+                            </div>
+
+                            <div class="summary-list">
+
+                                <div class="summary-row">
+                                    <span class="summary-dot green"></span>
+                                    <span>Approved Reports</span>
+                                    <strong id="approvedReports">0</strong>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span class="summary-dot orange"></span>
+                                    <span>Pending Reports</span>
+                                    <strong id="pendingReports">0</strong>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span class="summary-dot red"></span>
+                                    <span>Rejected Reports</span>
+                                    <strong id="rejectedReports">0</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- APPROVALS SECTION -->
+                <section class="dashboard-section" id="approvals">
+
+                    <div class="section-intro">
+                        <h2>Pending Approvals</h2>
+                        <p>Review and approve or reject submitted reports.</p>
+                    </div>
+
+                    <div class="filter-tabs">
+
+                        <button class="filter-tab active" data-approval-type="lost">
+                            Lost Items
+                        </button>
+
+                        <button class="filter-tab" data-approval-type="found">
+                            Found Items
+                        </button>
+
+                    </div>
+
+                    <div class="data-panel">
+                        <div id="approvalList">
+                            <p class="loading-message">Loading pending reports...</p>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- REPORT MANAGEMENT SECTION -->
+                <section class="dashboard-section" id="reports">
+
+                    <div class="section-intro">
+                        <h2>Manage Reports</h2>
+                        <p>View and manage all Lost and Found reports.</p>
+                    </div>
+
+                    <div class="filter-tabs">
+
+                        <button class="filter-tab active" data-report-type="lost">
+                            Lost Reports
+                        </button>
+
+                        <button class="filter-tab" data-report-type="found">
+                            Found Reports
+                        </button>
+
+                    </div>
+
+                    <div class="data-panel">
+                        <div id="reportList">
+                            <p class="loading-message">Loading reports...</p>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- USERS SECTION -->
+                <section class="dashboard-section" id="users">
+
+                    <div class="section-intro">
+                        <h2>User Management</h2>
+                        <p>View registered users on your platform.</p>
+                    </div>
+
+                    <div class="data-panel">
+
+                        <div class="table-toolbar">
+                            <input
+                                type="search"
+                                id="userSearch"
+                                placeholder="Search users by name or email..."
+                            >
+                        </div>
+
+                        <div id="userList">
+                            <p class="loading-message">Loading users...</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CLAIMS SECTION -->
+                <section class="dashboard-section" id="claims">
+
+                    <div class="section-intro">
+                        <h2>Claims Management</h2>
+                        <p>Review claims submitted by users.</p>
+                    </div>
+
+                    <div class="data-panel">
+                        <div id="claimList">
+                            <p class="loading-message">Loading claims...</p>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- ANALYTICS SECTION -->
+                <section class="dashboard-section" id="analytics">
+
+                    <div class="section-intro">
+                        <h2>Platform Analytics</h2>
+                        <p>Monitor platform activity and report statistics.</p>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <p>Users This Week</p>
+                            <h2 id="usersThisWeek">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Users Last Week</p>
+                            <h2 id="usersLastWeek">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Approved Lost</p>
+                            <h2 id="approvedLost">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Approved Found</p>
+                            <h2 id="approvedFound">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Rejected Lost</p>
+                            <h2 id="rejectedLost">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Rejected Found</p>
+                            <h2 id="rejectedFound">0</h2>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SETTINGS / ADMIN PROFILE SECTION -->
+                <section class="dashboard-section" id="settings">
+
+                    <div class="section-intro">
+                        <h2>Admin Profile & Settings</h2>
+                        <p>Manage your administrator account information and security.</p>
+                    </div>
+
+                    <!-- PROFILE INFORMATION -->
+                    <div class="dashboard-panel settings-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Administrator Profile</h3>
+                                <p>Your personal account information</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-profile-photo-area">
+
+                            <div class="admin-large-avatar" id="adminSettingsAvatar">
+                                A
+                            </div>
+
+                            <div>
+                                <h3 id="profileDisplayName">Administrator</h3>
+                                <p id="profileDisplayEmail">Loading...</p>
+
+                                <div class="admin-photo-actions" style="margin-top:12px;">
+
+                                    <button type="button"
+                                            class="admin-photo-upload"
+                                            id="adminChoosePhoto">
+                                        Change Photo
+                                    </button>
+
+                                    <button type="button"
+                                            class="admin-photo-remove"
+                                            id="adminRemovePhoto"
+                                            style="display:none;">
+                                        Remove Photo
+                                    </button>
+
+                                    <input
+                                        type="file"
+                                        id="adminPhotoInput"
+                                        class="admin-hidden-input"
+                                        accept="image/png,image/jpeg,image/webp"
+                                    >
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="admin-profile-grid">
+
+                            <div class="admin-profile-field">
+                                <label>Full Name</label>
+                                <p id="settingsName">Loading...</p>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Email Address</label>
+                                <p id="settingsEmail">Loading...</p>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Phone Number</label>
+                                <p id="settingsPhone">Not added</p>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Department</label>
+                                <p id="settingsDepartment">Not added</p>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Student ID</label>
+                                <p id="settingsStudentId">Not added</p>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Account Role</label>
+                                <p id="settingsRole">Administrator</p>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Member Since</label>
+                                <p id="settingsMemberSince">Not available</p>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>About Me</label>
+                                <p id="settingsBio">Not added</p>
+                            </div>
+
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="button"
+                                    class="admin-save-btn"
+                                    id="adminShowEditProfile">
+                                Edit Profile
+                            </button>
+                        </div>
+
+
+                        <!-- EDIT PROFILE FORM -->
+                        <form class="admin-profile-form" id="adminEditProfileForm">
+
+                            <h3>Edit Administrator Information</h3>
+
+                            <div class="admin-form-grid">
+
+                                <div class="admin-form-group">
+                                    <label for="adminEditName">Full Name *</label>
+                                    <input type="text" id="adminEditName"
+                                           minlength="2" maxlength="100" required>
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="adminEditPhone">Phone Number</label>
+                                    <input type="tel" id="adminEditPhone"
+                                           maxlength="20">
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="adminEditDepartment">Department</label>
+                                    <input type="text" id="adminEditDepartment"
+                                           maxlength="100">
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="adminEditStudentId">Student ID</label>
+                                    <input type="text" id="adminEditStudentId"
+                                           maxlength="50">
+                                </div>
+
+                                <div class="admin-form-group full-width">
+                                    <label for="adminEditBio">About Me</label>
+                                    <textarea id="adminEditBio" maxlength="1000"></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="admin-form-actions">
+                                <button type="submit" class="admin-save-btn">
+                                    Save Changes
+                                </button>
+
+                                <button type="button"
+                                        class="admin-cancel-btn"
+                                        id="adminCancelEditProfile">
+                                    Cancel
+                                </button>
+                            </div>
+
+                            <p id="adminProfileMessage" class="admin-form-message"></p>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- CHANGE PASSWORD -->
+                    <div class="dashboard-panel settings-panel"
+                         style="margin-top:25px;">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Account Security</h3>
+                                <p>Change your administrator account password.</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="button"
+                                    class="admin-save-btn"
+                                    id="adminShowPasswordForm">
+                                Change Password
+                            </button>
+                        </div>
+
+                        <form class="admin-password-form" id="adminChangePasswordForm">
+
+                            <h3>Update Password</h3>
+
+                            <div class="admin-password-field">
+                                <label for="adminCurrentPassword">Current Password</label>
+                                <input type="password" id="adminCurrentPassword"
+                                       autocomplete="current-password" required>
+                            </div>
+
+                            <div class="admin-password-field">
+                                <label for="adminNewPassword">New Password</label>
+                                <input type="password" id="adminNewPassword"
+                                       minlength="8" maxlength="72"
+                                       autocomplete="new-password" required>
+                            </div>
+
+                            <div class="admin-password-field">
+                                <label for="adminConfirmPassword">Confirm New Password</label>
+                                <input type="password" id="adminConfirmPassword"
+                                       minlength="8" maxlength="72"
+                                       autocomplete="new-password" required>
+                            </div>
+
+                            <div class="admin-form-actions">
+
+                                <button type="submit" class="admin-save-btn"
+                                        id="adminUpdatePasswordButton">
+                                    Update Password
+                                </button>
+
+                                <button type="button"
+                                        class="admin-cancel-btn"
+                                        id="adminCancelPassword">
+                                    Cancel
+                                </button>
+
+                            </div>
+
+                            <p id="adminPasswordMessage" class="admin-form-message"></p>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- LOGOUT -->
+                    <div class="dashboard-panel settings-panel"
+                         style="margin-top:25px;">
+
+                        <h3>Session</h3>
+
+                        <p style="margin:10px 0 18px;color:#64748b;">
+                            Sign out of your administrator account.
+                        </p>
+
+                        <button class="danger-button" id="settingsLogout">
+                            Logout
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

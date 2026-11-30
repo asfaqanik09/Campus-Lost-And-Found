@@ -1,0 +1,92 @@
+
+# =====================================
+# LOGS
+# =====================================
+
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+firebase-debug.log*
+firebase-debug.*.log*
+
+# =====================================
+# FIREBASE CACHE
+# =====================================
+
+.firebase/
+
+# Firebase configuration
+# Keep .firebaserc so this project can use the same Firebase project.
+# .firebaserc
+
+# =====================================
+# PRIVATE CREDENTIALS
+# =====================================
+
+.env
+.env.*
+!.env.example
+
+Backend/.env
+Backend/.env.*
+Backend/private/
+Backend/**/serviceAccountKey.json
+
+# =====================================
+# RUNTIME DATA
+# =====================================
+
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# =====================================
+# COVERAGE
+# =====================================
+
+lib-cov
+coverage
+.nyc_output
+
+# =====================================
+# BUILD AND TOOL FILES
+# =====================================
+
+.grunt
+bower_components
+.lock-wscript
+build/Release
+
+# =====================================
+# DEPENDENCIES
+# =====================================
+
+node_modules/
+Backend/node_modules/
+Frontend/node_modules/
+
+.npm
+.eslintcache
+.node_repl_history
+
+# =====================================
+# PACKAGE OUTPUT
+# =====================================
+
+*.tgz
+.yarn-integrity
+
+# =====================================
+# UPLOADED USER FILES
+# =====================================
+
+Backend/uploads/
+
+# =====================================
+# FIREBASE DATA CONNECTOR
+# =====================================
+
+.dataconnect
