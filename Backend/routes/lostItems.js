@@ -203,7 +203,14 @@ router.post(
 
             const userId = req.user.id;
 
-            if (!itemName || !category || !location || !date) {
+            // Validate all required fields.
+            if (
+                !itemName?.trim() ||
+                !category?.trim() ||
+                !location?.trim() ||
+                !date ||
+                !description?.trim()
+            ) {
                 return res.status(400).json({
                     message: "Please provide all required fields"
                 });
@@ -236,13 +243,13 @@ router.post(
             const itemData = {
                 id: newId,
                 user_id: userId,
-                item_name: itemName,
-                category: category,
-                location: location,
+                item_name: itemName.trim(),
+                category: category.trim(),
+                location: location.trim(),
                 date: date,
                 status: "Lost",
                 image: imageUrl,
-                description: description || null,
+                description: description.trim(),
                 contact_email: contactEmail || null,
                 contact_phone: contactPhone || null,
                 approval_status: approvalStatus,
