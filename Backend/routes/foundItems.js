@@ -194,13 +194,21 @@ router.post(
             const {
                 itemName,
                 category,
+                description,
                 location,
                 date
             } = req.body;
 
             const userId = req.user.id;
 
-            if (!itemName || !category || !location || !date) {
+            // Validate required fields.
+            if (
+                !itemName?.trim() ||
+                !category?.trim() ||
+                !description?.trim() ||
+                !location?.trim() ||
+                !date
+            ) {
                 return res.status(400).json({
                     message: "Please provide all required fields"
                 });
@@ -233,9 +241,10 @@ router.post(
             const itemData = {
                 id: newId,
                 user_id: userId,
-                item_name: itemName,
-                category: category,
-                location: location,
+                item_name: itemName.trim(),
+                category: category.trim(),
+                description: description.trim(),
+                location: location.trim(),
                 date: date,
                 status: "Found",
                 image: imageUrl,
@@ -279,13 +288,29 @@ router.put("/:id", authMiddleware, async (req, res) => {
         const {
             itemName,
             category,
+            description,
             location,
             date
         } = req.body;
 
-        if (!itemName || !category || !location || !date) {
+        if (
+            !itemName?.trim() ||
+            !category?.trim() ||
+            !location?.trim() ||
+            !date
+        ) {
             return res.status(400).json({
                 message: "Please provide all required fields"
+            });
+        }
+
+        // Description is optional for compatibility with existing edit forms.
+        if (
+            description !== undefined &&
+            !description.trim()
+        ) {
+            return res.status(400).json({
+                message: "Description cannot be empty"
             });
         }
 
@@ -307,12 +332,18 @@ router.put("/:id", authMiddleware, async (req, res) => {
             });
         }
 
-        await itemRef.update({
-            item_name: itemName,
-            category: category,
-            location: location,
+        const updateData = {
+            item_name: itemName.trim(),
+            category: category.trim(),
+            location: location.trim(),
             date: date
-        });
+        };
+
+        if (description !== undefined) {
+            updateData.description = description.trim();
+        }
+
+        await itemRef.update(updateData);
 
         return res.status(200).json({
             message: "Found item updated successfully!"
