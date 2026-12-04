@@ -8,11 +8,7 @@
 
     <style>
         * { box-sizing: border-box; }
-
-        body {
-            background: #f4f7fb;
-            color: #172b3a;
-        }
+        body { background: #f4f7fb; color: #172b3a; }
 
         .profile-wrapper {
             max-width: 1200px;
@@ -78,7 +74,11 @@
 
         .profile-main-info { flex: 1; min-width: 0; }
         .profile-main-info h2 { font-size: 25px; margin-bottom: 7px; }
-        .profile-main-info p { color: #64748b; margin-bottom: 8px; overflow-wrap: anywhere; }
+        .profile-main-info p {
+            color: #64748b;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
 
         .role-badge {
             display: inline-block;
@@ -114,7 +114,7 @@
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 18px;
             margin-bottom: 25px;
         }
@@ -223,7 +223,6 @@
             flex-wrap: wrap;
         }
 
-        /* CHANGE PASSWORD */
         .password-form {
             display: none;
             margin-top: 20px;
@@ -261,7 +260,6 @@
             cursor: pointer;
         }
 
-        /* ITEM MANAGEMENT */
         .item-actions {
             display: flex;
             gap: 8px;
@@ -333,7 +331,12 @@
         }
 
         .item-card h3 { font-size: 16px; margin-bottom: 12px; }
-        .item-card p { font-size: 13px; color: #64748b; margin: 8px 0; overflow-wrap: anywhere; }
+        .item-card p {
+            font-size: 13px;
+            color: #64748b;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
 
         .status {
             display: inline-block;
@@ -361,12 +364,65 @@
         .loading { text-align: center; padding: 50px; color: #64748b; }
         .hidden-input { display: none; }
 
+        /* BUY POINTS */
+        .points-packages {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .points-package {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            background: #fff;
+            min-width: 0;
+        }
+
+        .points-package h3 { font-size: 25px; margin: 10px 0; }
+
+        .points-package .package-price {
+            font-size: 21px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .points-package .btn { width: 100%; }
+
+        .points-phone-field {
+            max-width: 420px;
+            margin: 0 0 20px;
+        }
+
+        .points-phone-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .points-phone-field input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .payment-note {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 16px;
+        }
+
         @media (max-width: 850px) {
+            .points-packages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .items-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 600px) {
+            .points-packages { grid-template-columns: 1fr; }
             .profile-header { flex-direction: column; text-align: center; }
             .profile-header-actions { width: 100%; }
             .stats-grid { gap: 10px; }
@@ -453,6 +509,78 @@
                 <p class="stat-label">Pending Reports</p>
                 <h3 id="pendingCount">0</h3>
             </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <p class="stat-label">My Points Balance</p>
+                <h3 id="pointsBalance">0</h3>
+            </div>
+        </section>
+
+        <!-- BUY POINTS -->
+        <section class="content-card" id="buyPointsSection">
+            <div class="section-heading">
+                <div>
+                    <h2>Buy Points</h2>
+                    <p style="color:#64748b;font-size:13px;margin-top:6px;">
+                        Choose a package and complete your payment securely through SSLCommerz.
+                    </p>
+                </div>
+            </div>
+
+            <div class="points-phone-field">
+                <label for="paymentPhone">Mobile number for payment</label>
+                <input
+                    type="tel"
+                    id="paymentPhone"
+                    maxlength="20"
+                    placeholder="01XXXXXXXXX"
+                    autocomplete="tel"
+                >
+            </div>
+
+            <div class="points-packages">
+                <div class="points-package">
+                    <div class="stat-icon">⭐</div>
+                    <p class="stat-label">STARTER</p>
+                    <h3>100 Points</h3>
+                    <div class="package-price">৳50</div>
+                    <button type="button" class="btn btn-primary"
+                            onclick="buyPoints('starter', this)">Buy Now</button>
+                </div>
+
+                <div class="points-package">
+                    <div class="stat-icon">🌟</div>
+                    <p class="stat-label">STANDARD</p>
+                    <h3>250 Points</h3>
+                    <div class="package-price">৳100</div>
+                    <button type="button" class="btn btn-primary"
+                            onclick="buyPoints('standard', this)">Buy Now</button>
+                </div>
+
+                <div class="points-package">
+                    <div class="stat-icon">💎</div>
+                    <p class="stat-label">PREMIUM</p>
+                    <h3>600 Points</h3>
+                    <div class="package-price">৳200</div>
+                    <button type="button" class="btn btn-primary"
+                            onclick="buyPoints('premium', this)">Buy Now</button>
+                </div>
+
+                <div class="points-package">
+                    <div class="stat-icon">👑</div>
+                    <p class="stat-label">ULTIMATE</p>
+                    <h3>1,500 Points</h3>
+                    <div class="package-price">৳400</div>
+                    <button type="button" class="btn btn-primary"
+                            onclick="buyPoints('ultimate', this)">Buy Now</button>
+                </div>
+            </div>
+
+            <p class="payment-note">
+                Points are credited to your account only after successful payment verification.
+            </p>
+            <p id="paymentMessage" class="message" aria-live="polite"></p>
         </section>
 
         <!-- ACCOUNT INFORMATION -->
@@ -727,8 +855,8 @@
 </div>
 
 <script>
-    const API = "http://localhost:3000/api";
-    const SERVER = "http://localhost:3000";
+    const API = "https://campus-lost-and-found-1fq4.onrender.com/api";
+    const SERVER = "https://campus-lost-and-found-1fq4.onrender.com";
     const token = localStorage.getItem("token");
 
     let currentUser = null;
@@ -784,6 +912,82 @@
         return url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
     }
 
+    // SSLCommerz point purchase
+    async function buyPoints(packageId, button) {
+        const message = document.getElementById("paymentMessage");
+        const phoneInput = document.getElementById("paymentPhone");
+        const phone = phoneInput.value.trim();
+
+        message.style.color = "#dc2626";
+        message.textContent = "";
+
+        if (!phone) {
+            message.textContent = "Please enter your mobile number before purchasing.";
+            phoneInput.focus();
+            return;
+        }
+
+        if (!/^01[3-9]\d{8}$/.test(phone)) {
+            message.textContent = "Enter a valid Bangladesh mobile number, e.g. 01XXXXXXXXX.";
+            phoneInput.focus();
+            return;
+        }
+
+        const originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = "Connecting...";
+
+        document.querySelectorAll("#buyPointsSection button").forEach(btn => {
+            btn.disabled = true;
+        });
+
+        try {
+            const response = await fetch(API + "/payments/initiate", {
+                method: "POST",
+                headers: {
+                    ...authHeaders(),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    package_id: packageId,
+                    phone: phone
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to start payment. Please try again.");
+            }
+
+            const checkoutUrl =
+                data.gatewayPageURL ||
+                data.GatewayPageURL ||
+                data.checkout_url ||
+                data.payment_url ||
+                data.redirect_url;
+
+            if (!checkoutUrl) {
+                throw new Error("Payment session was created, but the checkout URL was not returned by the server.");
+            }
+
+            message.style.color = "#15803d";
+            message.textContent = "Redirecting to SSLCommerz secure checkout...";
+            window.location.assign(checkoutUrl);
+
+        } catch (error) {
+            message.style.color = "#dc2626";
+            message.textContent = error.message;
+            console.error("Point purchase error:", error);
+
+            document.querySelectorAll("#buyPointsSection button").forEach(btn => {
+                btn.disabled = false;
+            });
+
+            button.textContent = originalText;
+        }
+    }
+
     // LOAD PROFILE
     async function loadProfile() {
         try {
@@ -816,6 +1020,13 @@
         document.getElementById("userStudentId").textContent = user.student_id || "Not added";
         document.getElementById("userRole").textContent = user.role || "user";
         document.getElementById("userBio").textContent = user.bio || "Not added";
+
+        const pointsBalance = Number(user.points_balance);
+
+        document.getElementById("pointsBalance").textContent =
+            Number.isSafeInteger(pointsBalance) && pointsBalance >= 0
+                ? pointsBalance.toLocaleString()
+                : "0";
 
         document.getElementById("headerName").textContent = user.name || "User";
         document.getElementById("headerEmail").textContent = user.email || "";
@@ -962,8 +1173,6 @@
     function renderItems(items, containerId, type) {
         const container = document.getElementById(containerId);
 
-        // Hide claimed items only from the Found Items tab.
-        // Lost Items and My Claims remain unchanged.
         const visibleItems = type === "found"
             ? items.filter(item =>
                 String(item.claim_status || "").toLowerCase() !== "claimed" &&
