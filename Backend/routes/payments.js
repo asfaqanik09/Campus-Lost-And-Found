@@ -395,15 +395,21 @@ router.post("/initiate", authMiddleware, async (req, res) => {
             });
         }
 
+        // Save the SSLCommerz session information.
         await paymentRef.update({
             session_key: cleanText(gatewayData.sessionkey, 100),
             gateway_url: gatewayData.GatewayPageURL,
             updated_at: FieldValue.serverTimestamp()
         });
 
+        // Return compatible checkout URL field names.
+        // The frontend can now read gatewayPageURL or gateway_url.
         return res.status(200).json({
             message: "Payment session created.",
-            gateway_url: gatewayData.GatewayPageURL
+            gatewayPageURL: gatewayData.GatewayPageURL,
+            GatewayPageURL: gatewayData.GatewayPageURL,
+            gateway_url: gatewayData.GatewayPageURL,
+            checkout_url: gatewayData.GatewayPageURL
         });
 
     } catch (error) {
