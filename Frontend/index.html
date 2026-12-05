@@ -416,109 +416,10 @@
     </section>
 
 
-    <!-- POINTS SECTION -->
-    <section class="points-section">
-
-        <div class="points-container">
-
-            <div class="points-heading">
-
-                <div>
-                    <p class="section-small-title">
-                        CAMPUS CLAIMING COSTS
-                    </p>
-
-                    <h2>Points &amp; Safe Verification</h2>
-
-                    <p class="points-description">
-                        Our goal is to support a safe and organized
-                        campus lost-and-found process. Items can be
-                        reported and recovered through the platform.
-                    </p>
-                </div>
-
-                <div class="why-points">
-                    <h4>Why do points exist?</h4>
-
-                    <p>
-                        The points system is intended to support
-                        responsible participation and safe item recovery.
-                    </p>
-                </div>
-
-            </div>
-
-
-            <div class="points-packages">
-
-                <div class="package-card">
-                    <p class="package-name">BASIC</p>
-                    <h3>10 Points</h3>
-
-                    <div class="package-price">
-                        50 <span>Taka</span>
-                    </div>
-
-                    <p class="package-text">
-                        Perfect for simple claims on small lost items.
-                    </p>
-
-                    <button class="buy-btn" type="button">
-                        Buy Now
-                    </button>
-                </div>
-
-
-                <div class="package-card popular">
-
-                    <span class="popular-label">MOST POPULAR</span>
-
-                    <p class="package-name">STANDARD</p>
-                    <h3>25 Points</h3>
-
-                    <div class="package-price">
-                        100 <span>Taka</span>
-                    </div>
-
-                    <p class="package-text">
-                        Best overall value for active students.
-                    </p>
-
-                    <button class="buy-btn popular-btn" type="button">
-                        Buy Now
-                    </button>
-
-                </div>
-
-
-                <div class="package-card">
-                    <p class="package-name">PREMIUM</p>
-                    <h3>50 Points</h3>
-
-                    <div class="package-price">
-                        175 <span>Taka</span>
-                    </div>
-
-                    <p class="package-text">
-                        Great for active campus users.
-                    </p>
-
-                    <button class="buy-btn" type="button">
-                        Buy Now
-                    </button>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
     <!-- JAVASCRIPT -->
     <script>
 
-        const API_URL = "http://localhost:3000";
+        const API_URL = "https://campus-lost-and-found-1fq4.onrender.com";
 
 
         // =====================================
@@ -576,7 +477,7 @@
             if (token && user) {
 
                 navButtons.innerHTML = `
-                    <a href="profile.html"
+                    <a href="${user.role === 'admin' ? 'admin.html' : 'profile.html'}"
                        class="profile-nav-link"
                        id="myProfileLink">
 
@@ -956,20 +857,6 @@
             "lost"
         );
 
-
-        // =====================================
-        // POINTS BUTTONS
-        // =====================================
-
-        document.querySelectorAll(".buy-btn").forEach(button => {
-
-            button.addEventListener("click", function() {
-
-                alert("Points purchasing is not available yet.");
-
-            });
-
-        });
 
     </script>
 
